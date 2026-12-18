@@ -31,8 +31,8 @@ class IdFilter(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    any_of: Annotated[list[UUID] | None, Field(alias="anyOf")] = None
-    negate: bool | None = None
+    any_of: Annotated[list[UUID], Field(alias="anyOf")] = []
+    negate: bool = False
 
 
 class LocalizedText(BaseModel):
@@ -40,7 +40,7 @@ class LocalizedText(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    values: Annotated[dict[str, str] | None, Field(max_length=32)] = None
+    values: Annotated[dict[str, str], Field(max_length=32)] = {}
 
 
 class Network(OpenEnum):
@@ -113,8 +113,8 @@ class Sort(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    field: str | None = None
-    desc: bool | None = None
+    field: str = ""
+    desc: bool = False
 
 
 class StringFilter(BaseModel):
@@ -122,14 +122,12 @@ class StringFilter(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    any_of: Annotated[
-        list[str] | None, Field(alias="anyOf", description="Equals any of the values.")
-    ] = None
+    any_of: Annotated[list[str], Field(alias="anyOf", description="Equals any of the values.")] = []
     contains: Annotated[
-        str | None, Field(description="Case-insensitive substring.\nstring.no_nul = true\n")
-    ] = None
-    prefix: Annotated[str | None, Field(description="string.no_nul = true\n")] = None
-    negate: Annotated[bool | None, Field(description="Inverts the whole condition.")] = None
+        str, Field(description="Case-insensitive substring.\nstring.no_nul = true\n")
+    ] = ""
+    prefix: Annotated[str, Field(description="string.no_nul = true\n")] = ""
+    negate: Annotated[bool, Field(description="Inverts the whole condition.")] = False
 
 
 class ListQuery(BaseModel):
@@ -139,14 +137,17 @@ class ListQuery(BaseModel):
     )
     page: Page | None = None
     sort: Annotated[
-        list[Sort] | None, Field(description="Applied in order; empty = the list's default order.")
-    ] = None
+        list[Sort],
+        Field(
+            description="Applied in order; empty = the list's default order.", validate_default=True
+        ),
+    ] = []
     search: Annotated[
-        str | None,
+        str,
         Field(
             description="Free-text search; each list documents which columns it covers.\nstring.no_nul = true\n"
         ),
-    ] = None
+    ] = ""
 
 
 class ListResult(BaseModel):
@@ -155,11 +156,11 @@ class ListResult(BaseModel):
         populate_by_name=True,
     )
     page: Page | None = None
-    sort: list[Sort] | None = None
+    sort: Annotated[list[Sort], Field(validate_default=True)] = []
     total_capped: Annotated[
-        bool | None,
+        bool,
         Field(
             alias="totalCapped",
             description="Offset lists count up to 10000 rows: more matched, and `page.total` is the cap.",
         ),
-    ] = None
+    ] = False

@@ -19,9 +19,9 @@ class AssignCustomerPlanRequest(BaseModel):
     organization_id: Annotated[UUID | None, Field(alias="organizationId")] = None
     customer_id: Annotated[UUID | None, Field(alias="customerId")] = None
     plan_id: Annotated[UUID | None, Field(alias="planId")] = None
-    reason: Annotated[
-        str | None, Field(description="string.no_nul = true\nstring.not_blank = true\n")
-    ] = None
+    reason: Annotated[str, Field(description="string.no_nul = true\nstring.not_blank = true\n")] = (
+        ""
+    )
     until: Annotated[
         AwareDatetime | None,
         Field(
@@ -162,10 +162,8 @@ class CardSource(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    brand: Annotated[
-        str | None, Field(description="Stripe card brand: visa, mastercard, amex...")
-    ] = None
-    last4: str | None = None
+    brand: Annotated[str, Field(description="Stripe card brand: visa, mastercard, amex...")] = ""
+    last4: str = ""
 
 
 class CreateCustomerSubscriptionRequest(BaseModel):
@@ -177,19 +175,19 @@ class CreateCustomerSubscriptionRequest(BaseModel):
     customer_id: Annotated[UUID | None, Field(alias="customerId")] = None
     plan_id: Annotated[UUID | None, Field(alias="planId")] = None
     promo_code: Annotated[
-        str | None,
+        str,
         Field(
             alias="promoCode",
             description="A promo code of the customer (#780): a condition of the merchant's SUBSCRIPTION_PRICE rules (PROMO_CODE); the response `promo` tells whether a rule applied it.\nstring.no_nul = true\n",
         ),
-    ] = None
+    ] = ""
     promo_required: Annotated[
-        bool | None,
+        bool,
         Field(
             alias="promoRequired",
             description="With promo_code: a code no rule applies refuses the subscription (billingPromoNotApplicable).",
         ),
-    ] = None
+    ] = False
 
 
 class CreateInvoiceRequest(BaseModel):
@@ -207,21 +205,21 @@ class CryptoTransfer(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    tx_hash: Annotated[str | None, Field(alias="txHash")] = None
-    amount: Annotated[str | None, Field(description="In the coin.\nstring.decimal = true\n")] = None
+    tx_hash: Annotated[str, Field(alias="txHash")] = ""
+    amount: Annotated[str, Field(description="In the coin.\nstring.decimal = true\n")] = ""
     url: Annotated[
-        str | None,
+        str,
         Field(
             description='The block explorer page of the transfer ("" for a network without one).'
         ),
-    ] = None
+    ] = ""
     deposit_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="depositId",
             description='The crypto gateway deposit of the transfer ("" in older snapshots).',
         ),
-    ] = None
+    ] = ""
 
 
 class CustomerBlockRelease(OpenEnum):
@@ -242,7 +240,7 @@ class CustomerMetadata(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    values: Annotated[dict[str, str] | None, Field(max_length=20)] = None
+    values: Annotated[dict[str, str], Field(max_length=20)] = {}
 
 
 class CustomerPaymentRef(BaseModel):
@@ -251,9 +249,9 @@ class CustomerPaymentRef(BaseModel):
         populate_by_name=True,
     )
     payment_id: Annotated[UUID | None, Field(alias="paymentId")] = None
-    external_id: Annotated[
-        str | None, Field(alias="externalId", description="string.no_nul = true\n")
-    ] = None
+    external_id: Annotated[str, Field(alias="externalId", description="string.no_nul = true\n")] = (
+        ""
+    )
 
 
 class CustomerRefRequest(BaseModel):
@@ -303,9 +301,9 @@ class GetCustomerRequest(BaseModel):
         ),
     ] = None
     id: UUID | None = None
-    external_id: Annotated[
-        str | None, Field(alias="externalId", description="string.no_nul = true\n")
-    ] = None
+    external_id: Annotated[str, Field(alias="externalId", description="string.no_nul = true\n")] = (
+        ""
+    )
 
 
 class GetMerchantSummaryRequest(BaseModel):
@@ -355,8 +353,8 @@ class HoldRef(BaseModel):
     )
     id: UUID | None = None
     idempotency_key: Annotated[
-        str | None, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
-    ] = None
+        str, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
+    ] = ""
 
 
 class ImportSubscription(BaseModel):
@@ -365,12 +363,12 @@ class ImportSubscription(BaseModel):
         populate_by_name=True,
     )
     plan_code: Annotated[
-        str | None,
+        str,
         Field(
             alias="planCode",
             description="The code of a plan of the merchant's catalog (billingPlanNotFound otherwise).\nstring.no_nul = true\n",
         ),
-    ] = None
+    ] = ""
     current_period_start: Annotated[
         AwareDatetime | None,
         Field(
@@ -422,8 +420,8 @@ class PromoResult(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    code: str | None = None
-    applied: bool | None = None
+    code: str = ""
+    applied: bool = False
     reason: Annotated[PromoNotAppliedReason | None, Field(description="Set when not applied.")] = (
         None
     )
@@ -441,12 +439,10 @@ class ReceiptBank(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    bank_name: Annotated[str | None, Field(alias="bankName")] = None
-    account: str | None = None
-    swift: str | None = None
-    instructions: Annotated[str | None, Field(description="How the payer names the transfer.")] = (
-        None
-    )
+    bank_name: Annotated[str, Field(alias="bankName")] = ""
+    account: str = ""
+    swift: str = ""
+    instructions: Annotated[str, Field(description="How the payer names the transfer.")] = ""
 
 
 class ReceiptParty(BaseModel):
@@ -454,19 +450,17 @@ class ReceiptParty(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    name: Annotated[str | None, Field(description="string.no_nul = true\n")] = None
-    legal_name: Annotated[
-        str | None, Field(alias="legalName", description="string.no_nul = true\n")
-    ] = None
-    address: str | None = None
-    tax_id: Annotated[str | None, Field(alias="taxId")] = None
-    email: str | None = None
+    name: Annotated[str, Field(description="string.no_nul = true\n")] = ""
+    legal_name: Annotated[str, Field(alias="legalName", description="string.no_nul = true\n")] = ""
+    address: str = ""
+    tax_id: Annotated[str, Field(alias="taxId")] = ""
+    email: str = ""
     locale: Annotated[
-        str | None,
+        str,
         Field(
             description='Seller only: the language of this snapshot (the text fields of LEGAL_DETAILS in it); "" on older receipts.'
         ),
-    ] = None
+    ] = ""
     bank: Annotated[
         ReceiptBank | None,
         Field(
@@ -474,12 +468,12 @@ class ReceiptParty(BaseModel):
         ),
     ] = None
     seller_code: Annotated[
-        str | None,
+        str,
         Field(
             alias="sellerCode",
             description="Seller only: the code of the seller in BILLING_SELLERS it was taken from; empty = the project's LEGAL_DETAILS.",
         ),
-    ] = None
+    ] = ""
 
 
 class ReleaseEntitlementRequest(BaseModel):
@@ -489,12 +483,12 @@ class ReleaseEntitlementRequest(BaseModel):
     )
     organization_id: Annotated[UUID | None, Field(alias="organizationId")] = None
     idempotency_key: Annotated[
-        str | None,
+        str,
         Field(
             alias="idempotencyKey",
             description="The key of the consumption.\nstring.idempotency_key = true\n",
         ),
-    ] = None
+    ] = ""
 
 
 class ReleaseHoldRequest(BaseModel):
@@ -513,12 +507,12 @@ class ReverseUsageRequest(BaseModel):
     )
     organization_id: Annotated[UUID | None, Field(alias="organizationId")] = None
     idempotency_key: Annotated[
-        str | None,
+        str,
         Field(
             alias="idempotencyKey",
             description="The idempotency key of the usage charge.\nstring.idempotency_key = true\n",
         ),
-    ] = None
+    ] = ""
 
 
 class UnblockCustomerRequest(BaseModel):
@@ -542,8 +536,8 @@ class UsageService(BaseModel):
         populate_by_name=True,
     )
     id: UUID | None = None
-    code: str | None = None
-    units: int | None = None
+    code: str = ""
+    units: int = 0
 
 
 class AdjustCustomerBalanceRequest(BaseModel):
@@ -554,12 +548,12 @@ class AdjustCustomerBalanceRequest(BaseModel):
     organization_id: Annotated[UUID | None, Field(alias="organizationId")] = None
     customer_id: Annotated[UUID | None, Field(alias="customerId")] = None
     amount: Money | None = None
-    reason: Annotated[
-        str | None, Field(description="string.no_nul = true\nstring.not_blank = true\n")
-    ] = None
+    reason: Annotated[str, Field(description="string.no_nul = true\nstring.not_blank = true\n")] = (
+        ""
+    )
     idempotency_key: Annotated[
-        str | None, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
-    ] = None
+        str, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
+    ] = ""
 
 
 class BillingBonusGrant(BaseModel):
@@ -567,17 +561,17 @@ class BillingBonusGrant(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    id: str | None = None
+    id: str = ""
     product: common.Product | None = None
-    organization_id: Annotated[str | None, Field(alias="organizationId")] = None
-    organization_name: Annotated[str | None, Field(alias="organizationName")] = None
+    organization_id: Annotated[str, Field(alias="organizationId")] = ""
+    organization_name: Annotated[str, Field(alias="organizationName")] = ""
     amount: Money | None = None
     remaining: Annotated[Money | None, Field(description="What is not spent or burned yet.")] = None
     source: BillingBonusSource | None = None
     payment_id: Annotated[
-        str | None,
+        str,
         Field(alias="paymentId", description="The top-up that gave the bonus; empty without one."),
-    ] = None
+    ] = ""
     expires_at: Annotated[
         AwareDatetime | None, Field(alias="expiresAt", description="Unset = no expiry.")
     ] = None
@@ -585,7 +579,7 @@ class BillingBonusGrant(BaseModel):
         AwareDatetime | None,
         Field(alias="expiredAt", description="When the lot burned; unset while it has not."),
     ] = None
-    note: str | None = None
+    note: str = ""
     created_at: Annotated[
         AwareDatetime | None,
         Field(
@@ -594,24 +588,24 @@ class BillingBonusGrant(BaseModel):
         ),
     ] = None
     spend_priority: Annotated[
-        int | None, Field(alias="spendPriority", description="Smaller is spent first.")
-    ] = None
+        int, Field(alias="spendPriority", description="Smaller is spent first.")
+    ] = 0
     rule_version_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="ruleVersionId",
             description="The rule version that gave the lot; empty for a lot of staff.",
         ),
-    ] = None
+    ] = ""
     rule_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="ruleId",
             description="The rule and its version number behind rule_version_id; empty for a lot of staff or a rule since removed.",
         ),
-    ] = None
-    rule_name: Annotated[str | None, Field(alias="ruleName")] = None
-    rule_version: Annotated[int | None, Field(alias="ruleVersion")] = None
+    ] = ""
+    rule_name: Annotated[str, Field(alias="ruleName")] = ""
+    rule_version: Annotated[int, Field(alias="ruleVersion")] = 0
     unit_price: Annotated[
         Money | None,
         Field(
@@ -620,12 +614,12 @@ class BillingBonusGrant(BaseModel):
         ),
     ] = None
     units_left: Annotated[
-        int | None,
+        int,
         Field(
             alias="unitsLeft",
             description="Unit mode: units left in the lot (floor of remaining over unit_price).",
         ),
-    ] = None
+    ] = 0
 
 
 class BillingPlanFilter(BaseModel):
@@ -633,7 +627,7 @@ class BillingPlanFilter(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    product_any_of: Annotated[list[common.Product] | None, Field(alias="productAnyOf")] = None
+    product_any_of: Annotated[list[common.Product], Field(alias="productAnyOf")] = []
     code: common.StringFilter | None = None
     active: bool | None = None
     id: common.IdFilter | None = None
@@ -645,23 +639,22 @@ class BillingPlanFilter(BaseModel):
         ),
     ] = None
     all_merchants: Annotated[
-        bool | None,
+        bool,
         Field(
             alias="allMerchants",
             description="Staff: the catalogs of all merchants (rows with an organization of project BILLING) instead of the project catalog; organization_id narrows it. A merchant's own call ignores it.",
         ),
-    ] = None
+    ] = False
     include_deleted: Annotated[
-        bool | None,
-        Field(alias="includeDeleted", description="Staff: also the soft-deleted plans."),
-    ] = None
+        bool, Field(alias="includeDeleted", description="Staff: also the soft-deleted plans.")
+    ] = False
     service_code: Annotated[
-        str | None,
+        str,
         Field(
             alias="serviceCode",
             description="Only plans that include the enabled service with this code (e.g. the flag billing.bank_transfer).",
         ),
-    ] = None
+    ] = ""
 
 
 class BillingServiceFilter(BaseModel):
@@ -669,15 +662,15 @@ class BillingServiceFilter(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    product_any_of: Annotated[list[common.Product] | None, Field(alias="productAnyOf")] = None
+    product_any_of: Annotated[list[common.Product], Field(alias="productAnyOf")] = []
     id: common.IdFilter | None = None
     enabled: bool | None = None
     include_deleted: Annotated[
-        bool | None,
+        bool,
         Field(
             alias="includeDeleted", description="Console lists only: include the soft-deleted rows."
         ),
-    ] = None
+    ] = False
     organization_id: Annotated[
         UUID | None,
         Field(
@@ -686,12 +679,12 @@ class BillingServiceFilter(BaseModel):
         ),
     ] = None
     all_merchants: Annotated[
-        bool | None,
+        bool,
         Field(
             alias="allMerchants",
             description="Staff: the catalogs of all merchants (rows with an organization of project BILLING) instead of the project catalog; organization_id narrows it. A merchant's own call ignores it.",
         ),
-    ] = None
+    ] = False
 
 
 class BillingUnitLot(BaseModel):
@@ -699,13 +692,12 @@ class BillingUnitLot(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    id: str | None = None
+    id: str = ""
     payment_id: Annotated[
-        str | None,
-        Field(alias="paymentId", description="Empty for the opening lot of the migration."),
-    ] = None
-    units: int | None = None
-    units_left: Annotated[int | None, Field(alias="unitsLeft")] = None
+        str, Field(alias="paymentId", description="Empty for the opening lot of the migration.")
+    ] = ""
+    units: int = 0
+    units_left: Annotated[int, Field(alias="unitsLeft")] = 0
     amount: Money | None = None
     unit_price: Annotated[
         Money | None,
@@ -728,7 +720,7 @@ class BlockCustomerRequest(BaseModel):
     organization_id: Annotated[UUID | None, Field(alias="organizationId")] = None
     customer_id: Annotated[UUID | None, Field(alias="customerId")] = None
     scope: CustomerBlockScope | None = None
-    reason: Annotated[str | None, Field(description="string.no_nul = true\n")] = None
+    reason: Annotated[str, Field(description="string.no_nul = true\n")] = ""
     release: CustomerBlockRelease | None = None
     release_at: Annotated[
         AwareDatetime | None,
@@ -748,8 +740,8 @@ class ConsumeEntitlementRequest(BaseModel):
     customer_id: Annotated[UUID | None, Field(alias="customerId")] = None
     service: UsageService | None = None
     idempotency_key: Annotated[
-        str | None, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
-    ] = None
+        str, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
+    ] = ""
 
 
 class CryptoSource(BaseModel):
@@ -759,7 +751,7 @@ class CryptoSource(BaseModel):
     )
     network: common.Network | None = None
     coin: common.Asset | None = None
-    transfers: list[CryptoTransfer] | None = None
+    transfers: Annotated[list[CryptoTransfer], Field(validate_default=True)] = []
 
 
 class CustomerBlock(BaseModel):
@@ -767,22 +759,21 @@ class CustomerBlock(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    id: str | None = None
+    id: str = ""
     scope: CustomerBlockScope | None = None
     reason: Annotated[
-        str | None,
+        str,
         Field(
             description="The text for the merchant; the error of a refused operation carries it."
         ),
-    ] = None
+    ] = ""
     release: CustomerBlockRelease | None = None
     release_at: Annotated[
         AwareDatetime | None, Field(alias="releaseAt", description="Set for AT_TIME.")
     ] = None
     rule_id: Annotated[
-        str | None,
-        Field(alias="ruleId", description="The rule that blocked; empty = the merchant did."),
-    ] = None
+        str, Field(alias="ruleId", description="The rule that blocked; empty = the merchant did.")
+    ] = ""
     created_at: Annotated[
         AwareDatetime | None,
         Field(
@@ -806,11 +797,11 @@ class CustomerFilter(BaseModel):
         ),
     ] = None
     include_deleted: Annotated[
-        bool | None,
+        bool,
         Field(
             alias="includeDeleted", description="Staff lists only: include the soft-deleted rows."
         ),
-    ] = None
+    ] = False
 
 
 class CustomerPaymentFilter(BaseModel):
@@ -819,8 +810,8 @@ class CustomerPaymentFilter(BaseModel):
         populate_by_name=True,
     )
     customer_id: Annotated[common.IdFilter | None, Field(alias="customerId")] = None
-    kind_any_of: Annotated[list[BillingPaymentKind] | None, Field(alias="kindAnyOf")] = None
-    status_any_of: Annotated[list[BillingPaymentStatus] | None, Field(alias="statusAnyOf")] = None
+    kind_any_of: Annotated[list[BillingPaymentKind], Field(alias="kindAnyOf")] = []
+    status_any_of: Annotated[list[BillingPaymentStatus], Field(alias="statusAnyOf")] = []
     created: type_1.Interval | None = None
     document_number: Annotated[
         common.StringFilter | None,
@@ -847,13 +838,13 @@ class CustomerPlanRequest(BaseModel):
         ),
     ] = None
     promo_code: Annotated[
-        str | None,
+        str,
         Field(
             alias="promoCode",
             description="As in CreateCustomerSubscriptionRequest; QuoteCustomerPlanChange prices the change with the code (a preview, no limit is spent) and ignores promo_required. A change that charges nothing now (a plan of another\n period, from the next period) applies no code.\nstring.no_nul = true\n",
         ),
-    ] = None
-    promo_required: Annotated[bool | None, Field(alias="promoRequired")] = None
+    ] = ""
+    promo_required: Annotated[bool, Field(alias="promoRequired")] = False
 
 
 class CustomerReceiptFilter(BaseModel):
@@ -862,7 +853,7 @@ class CustomerReceiptFilter(BaseModel):
         populate_by_name=True,
     )
     customer_id: Annotated[common.IdFilter | None, Field(alias="customerId")] = None
-    kind_any_of: Annotated[list[BillingReceiptKind] | None, Field(alias="kindAnyOf")] = None
+    kind_any_of: Annotated[list[BillingReceiptKind], Field(alias="kindAnyOf")] = []
 
 
 class CustomerSubscriptionFilter(BaseModel):
@@ -871,9 +862,7 @@ class CustomerSubscriptionFilter(BaseModel):
         populate_by_name=True,
     )
     customer_id: Annotated[common.IdFilter | None, Field(alias="customerId")] = None
-    status_any_of: Annotated[list[BillingSubscriptionStatus] | None, Field(alias="statusAnyOf")] = (
-        None
-    )
+    status_any_of: Annotated[list[BillingSubscriptionStatus], Field(alias="statusAnyOf")] = []
     plan_id: Annotated[common.IdFilter | None, Field(alias="planId")] = None
 
 
@@ -882,13 +871,13 @@ class DocumentLine(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    name: Annotated[str | None, Field(description="string.no_nul = true\n")] = None
+    name: Annotated[str, Field(description="string.no_nul = true\n")] = ""
     quantity: Annotated[
-        str | None,
+        str,
         Field(
             description="Non-negative decimal, how many units of the line.\nstring.unsigned_decimal = true\n"
         ),
-    ] = None
+    ] = ""
     unit_price: Annotated[
         Money | None, Field(alias="unitPrice", description="The price of one unit; optional.")
     ] = None
@@ -896,15 +885,15 @@ class DocumentLine(BaseModel):
         Money | None, Field(description="What the line costs; a discount line may be negative.")
     ] = None
     sku: Annotated[
-        str | None, Field(description="The merchant's code of the item.\nstring.no_nul = true\n")
-    ] = None
+        str, Field(description="The merchant's code of the item.\nstring.no_nul = true\n")
+    ] = ""
     attributes: Annotated[
-        dict[str, str] | None,
+        dict[str, str],
         Field(
             description="The merchant's own attributes of the line (size, color...), shown as they are.",
             max_length=20,
         ),
-    ] = None
+    ] = {}
 
 
 class GetHoldRequest(BaseModel):
@@ -925,12 +914,12 @@ class GrantCustomerBonusRequest(BaseModel):
     customer_id: Annotated[UUID | None, Field(alias="customerId")] = None
     amount: Money | None = None
     reason: Annotated[
-        str | None,
+        str,
         Field(description="The note of the lot.\nstring.no_nul = true\nstring.not_blank = true\n"),
-    ] = None
+    ] = ""
     idempotency_key: Annotated[
-        str | None, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
-    ] = None
+        str, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
+    ] = ""
     expires_at: Annotated[
         AwareDatetime | None,
         Field(
@@ -949,15 +938,15 @@ class Hold(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    id: str | None = None
-    customer_id: Annotated[str | None, Field(alias="customerId")] = None
+    id: str = ""
+    customer_id: Annotated[str, Field(alias="customerId")] = ""
     customer_external_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="customerExternalId",
             description="The merchant's id of the customer (a deleted customer keeps it).",
         ),
-    ] = None
+    ] = ""
     amount: Annotated[
         Money | None,
         Field(description="What was reserved (zero when the plan quota covered the use)."),
@@ -976,21 +965,21 @@ class Hold(BaseModel):
             description="A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.",
         ),
     ] = None
-    service_id: Annotated[str | None, Field(alias="serviceId")] = None
-    service_code: Annotated[str | None, Field(alias="serviceCode")] = None
-    units: int | None = None
-    external_ref: Annotated[str | None, Field(alias="externalRef")] = None
-    idempotency_key: Annotated[str | None, Field(alias="idempotencyKey")] = None
-    is_usage: Annotated[bool | None, Field(alias="isUsage")] = None
+    service_id: Annotated[str, Field(alias="serviceId")] = ""
+    service_code: Annotated[str, Field(alias="serviceCode")] = ""
+    units: int = 0
+    external_ref: Annotated[str, Field(alias="externalRef")] = ""
+    idempotency_key: Annotated[str, Field(alias="idempotencyKey")] = ""
+    is_usage: Annotated[bool, Field(alias="isUsage")] = False
     hold_transaction_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="holdTransactionId",
             description="The postings of the reservation, of the capture (or the usage charge) and of the release, expiry or reversal; empty while none.",
         ),
-    ] = None
-    capture_transaction_id: Annotated[str | None, Field(alias="captureTransactionId")] = None
-    release_transaction_id: Annotated[str | None, Field(alias="releaseTransactionId")] = None
+    ] = ""
+    capture_transaction_id: Annotated[str, Field(alias="captureTransactionId")] = ""
+    release_transaction_id: Annotated[str, Field(alias="releaseTransactionId")] = ""
     created_at: Annotated[
         AwareDatetime | None,
         Field(
@@ -1006,21 +995,21 @@ class Hold(BaseModel):
         ),
     ] = None
     is_on_credit: Annotated[
-        bool | None,
+        bool,
         Field(
             alias="isOnCredit",
             description="Spent on credit (the customer is postpaid, #587): the money came from its RECEIVABLE; the invoice that holds the charge, once there is one.",
         ),
-    ] = None
-    invoice_id: Annotated[str | None, Field(alias="invoiceId")] = None
+    ] = False
+    invoice_id: Annotated[str, Field(alias="invoiceId")] = ""
     document_number: Annotated[
-        str | None,
+        str,
         Field(
             alias="documentNumber",
             description="The merchant's document number and lines given at CreateHold, ChargeUsage or CaptureHold (the last call wins); empty when none.",
         ),
-    ] = None
-    lines: list[DocumentLine] | None = None
+    ] = ""
+    lines: Annotated[list[DocumentLine], Field(validate_default=True)] = []
 
 
 class HoldFilter(BaseModel):
@@ -1029,7 +1018,7 @@ class HoldFilter(BaseModel):
         populate_by_name=True,
     )
     customer_id: Annotated[common.IdFilter | None, Field(alias="customerId")] = None
-    status_any_of: Annotated[list[BillingHoldStatus] | None, Field(alias="statusAnyOf")] = None
+    status_any_of: Annotated[list[BillingHoldStatus], Field(alias="statusAnyOf")] = []
     created: type_1.Interval | None = None
     is_usage: Annotated[bool | None, Field(alias="isUsage")] = None
     document_number: Annotated[
@@ -1070,7 +1059,7 @@ class InvoiceFilter(BaseModel):
         populate_by_name=True,
     )
     customer_id: Annotated[common.IdFilter | None, Field(alias="customerId")] = None
-    status_any_of: Annotated[list[BillingInvoiceStatus] | None, Field(alias="statusAnyOf")] = None
+    status_any_of: Annotated[list[BillingInvoiceStatus], Field(alias="statusAnyOf")] = []
     period: Annotated[
         type_1.Interval | None, Field(description="Invoices whose period ends in it.")
     ] = None
@@ -1081,9 +1070,9 @@ class InvoiceLine(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    service_code: Annotated[str | None, Field(alias="serviceCode")] = None
+    service_code: Annotated[str, Field(alias="serviceCode")] = ""
     name: common.LocalizedText | None = None
-    quantity: int | None = None
+    quantity: int = 0
     unit_price: Annotated[
         Money | None,
         Field(
@@ -1099,7 +1088,7 @@ class MerchantMethodLine(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    method: str | None = None
+    method: str = ""
     received: Money | None = None
     refunded: Money | None = None
 
@@ -1129,7 +1118,7 @@ class PlanInvoice(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    number: Annotated[int | None, Field(description="Number in the project, without gaps.")] = None
+    number: Annotated[int, Field(description="Number in the project, without gaps.")] = 0
     due_at: Annotated[
         AwareDatetime | None,
         Field(
@@ -1151,9 +1140,9 @@ class ProviderFunds(BaseModel):
         Money | None, Field(description="Value of what arrived, in the top-up currency.")
     ] = None
     expected: Annotated[
-        str | None, Field(description="In the coin: what the payer had to send and what arrived.")
-    ] = None
-    received: str | None = None
+        str, Field(description="In the coin: what the payer had to send and what arrived.")
+    ] = ""
+    received: str = ""
     status: ProviderFundsStatus | None = None
     source: PaymentSource | None = None
 
@@ -1170,19 +1159,17 @@ class QuotePlanChangeResponse(BaseModel):
         ),
     ] = None
     at_period_end: Annotated[
-        bool | None,
+        bool,
         Field(
             alias="atPeriodEnd",
             description="The plan changes at the next period (a cheaper plan, R9).",
         ),
-    ] = None
+    ] = False
     covered: Annotated[
-        bool | None, Field(description="The balance pays the amount now: no payment needed.")
-    ] = None
+        bool, Field(description="The balance pays the amount now: no payment needed.")
+    ] = False
     renewal_total: Annotated[Money | None, Field(alias="renewalTotal")] = None
-    recurring_consent_required: Annotated[bool | None, Field(alias="recurringConsentRequired")] = (
-        None
-    )
+    recurring_consent_required: Annotated[bool, Field(alias="recurringConsentRequired")] = False
 
 
 class RateException(BaseModel):
@@ -1192,7 +1179,7 @@ class RateException(BaseModel):
     )
     network: common.Network | None = None
     asset: common.Asset | None = None
-    bps: int | None = None
+    bps: int = 0
 
 
 class RateTier(BaseModel):
@@ -1207,7 +1194,7 @@ class RateTier(BaseModel):
             description="The monthly volume in USD from which the tier applies.\nusd // must be USD\n",
         ),
     ] = None
-    bps: int | None = None
+    bps: int = 0
 
 
 class Receivable(BaseModel):
@@ -1215,9 +1202,9 @@ class Receivable(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    customer_id: Annotated[str | None, Field(alias="customerId")] = None
-    customer_external_id: Annotated[str | None, Field(alias="customerExternalId")] = None
-    invoices: int | None = None
+    customer_id: Annotated[str, Field(alias="customerId")] = ""
+    customer_external_id: Annotated[str, Field(alias="customerExternalId")] = ""
+    invoices: int = 0
     not_due: Annotated[Money | None, Field(alias="notDue")] = None
     days30: Annotated[
         Money | None,
@@ -1228,9 +1215,9 @@ class Receivable(BaseModel):
     days_over: Annotated[Money | None, Field(alias="daysOver")] = None
     total: Money | None = None
     organization_id: Annotated[
-        str | None,
+        str,
         Field(alias="organizationId", description="The merchant (staff lists of all merchants)."),
-    ] = None
+    ] = ""
 
 
 class RecordCustomerChargebackRequest(BaseModel):
@@ -1247,15 +1234,15 @@ class RecordCustomerChargebackRequest(BaseModel):
         ),
     ] = None
     dispute_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="disputeId",
             description="The merchant's id of the dispute.\nstring.no_nul = true\n",
         ),
-    ] = None
+    ] = ""
     idempotency_key: Annotated[
-        str | None, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
-    ] = None
+        str, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
+    ] = ""
 
 
 class RecordCustomerPaymentRequest(BaseModel):
@@ -1273,18 +1260,18 @@ class RecordCustomerPaymentRequest(BaseModel):
     ] = None
     purpose: BillingPaymentPurpose | None = None
     method: Annotated[
-        str | None,
+        str,
         Field(
             description="The merchant's own label of how it was paid (card, crypto, bank...), for reports."
         ),
-    ] = None
+    ] = ""
     external_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="externalId",
             description="The merchant's id of the payment: unique among its customers' payments.\nstring.no_nul = true\n",
         ),
-    ] = None
+    ] = ""
     paid_at: Annotated[
         AwareDatetime | None,
         Field(
@@ -1300,8 +1287,8 @@ class RecordCustomerPaymentRequest(BaseModel):
         ),
     ] = None
     idempotency_key: Annotated[
-        str | None, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
-    ] = None
+        str, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
+    ] = ""
     plan_id: Annotated[
         UUID | None,
         Field(
@@ -1317,18 +1304,19 @@ class RecordCustomerPaymentRequest(BaseModel):
         ),
     ] = None
     document_number: Annotated[
-        str | None,
+        str,
         Field(
             alias="documentNumber",
             description="The merchant's own document (invoice, order number) this belongs to; part of the request, so a repeat of the key with another one is billingIdempotencyConflict.\nstring.no_nul = true\n",
         ),
-    ] = None
+    ] = ""
     lines: Annotated[
-        list[DocumentLine] | None,
+        list[DocumentLine],
         Field(
-            description="The lines of that document; when given, their amounts sum to the amount (invalid_argument with the field path otherwise)."
+            description="The lines of that document; when given, their amounts sum to the amount (invalid_argument with the field path otherwise).",
+            validate_default=True,
         ),
-    ] = None
+    ] = []
     original: Annotated[
         Money | None,
         Field(
@@ -1336,25 +1324,25 @@ class RecordCustomerPaymentRequest(BaseModel):
         ),
     ] = None
     rate: Annotated[
-        str | None,
+        str,
         Field(
             description="Merchant currency units per one unit of the original currency; required when rate_mode is REQUEST, and takes priority over our rate when it is PLATFORM.\nstring.decimal = true\n"
         ),
-    ] = None
+    ] = ""
     promo_code: Annotated[
-        str | None,
+        str,
         Field(
             alias="promoCode",
             description="A promo code of the customer (#780), BALANCE only: a code is a condition of the merchant's rules (PROMO_CODE of TOPUP_SUCCEEDED); the response `promo` tells\n whether a rule applied it. Part of the request, so a repeat of the key with another code is billingIdempotencyConflict.\nstring.no_nul = true\n",
         ),
-    ] = None
+    ] = ""
     promo_required: Annotated[
-        bool | None,
+        bool,
         Field(
             alias="promoRequired",
             description="With promo_code: a code no rule applies refuses the payment (billingPromoNotApplicable) instead of recording it without the promo.",
         ),
-    ] = None
+    ] = False
 
 
 class RecordCustomerRefundRequest(BaseModel):
@@ -1370,12 +1358,12 @@ class RecordCustomerRefundRequest(BaseModel):
             description="In the merchant's currency, or in the original currency of a payment taken in another one (converted by that payment's rate)."
         ),
     ] = None
-    reason: Annotated[
-        str | None, Field(description="string.no_nul = true\nstring.not_blank = true\n")
-    ] = None
+    reason: Annotated[str, Field(description="string.no_nul = true\nstring.not_blank = true\n")] = (
+        ""
+    )
     idempotency_key: Annotated[
-        str | None, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
-    ] = None
+        str, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
+    ] = ""
 
 
 class RefundCustomerSubscriptionPeriodRequest(BaseModel):
@@ -1385,19 +1373,19 @@ class RefundCustomerSubscriptionPeriodRequest(BaseModel):
     )
     organization_id: Annotated[UUID | None, Field(alias="organizationId")] = None
     customer_id: Annotated[UUID | None, Field(alias="customerId")] = None
-    reason: Annotated[
-        str | None, Field(description="string.no_nul = true\nstring.not_blank = true\n")
-    ] = None
+    reason: Annotated[str, Field(description="string.no_nul = true\nstring.not_blank = true\n")] = (
+        ""
+    )
     idempotency_key: Annotated[
-        str | None, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
-    ] = None
+        str, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
+    ] = ""
     amount: Annotated[
         Money | None,
         Field(
             description="In the merchant's currency; unset = the prorated remainder of the period."
         ),
     ] = None
-    end_subscription: Annotated[bool | None, Field(alias="endSubscription")] = None
+    end_subscription: Annotated[bool, Field(alias="endSubscription")] = False
 
 
 class ServicePrice(BaseModel):
@@ -1405,9 +1393,9 @@ class ServicePrice(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    id: str | None = None
-    service_id: Annotated[str | None, Field(alias="serviceId")] = None
-    version: int | None = None
+    id: str = ""
+    service_id: Annotated[str, Field(alias="serviceId")] = ""
+    version: int = 0
     amount: Annotated[Money | None, Field(description="In the currency of the project.")] = None
     unit: BillingServicePriceUnit | None = None
     effective_from: Annotated[
@@ -1424,7 +1412,7 @@ class ServicePrice(BaseModel):
             description="A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.",
         ),
     ] = None
-    current: Annotated[bool | None, Field(description="The version in force now.")] = None
+    current: Annotated[bool, Field(description="The version in force now.")] = False
 
 
 class ServiceUnits(BaseModel):
@@ -1432,24 +1420,24 @@ class ServiceUnits(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    service_id: Annotated[str | None, Field(alias="serviceId")] = None
-    code: str | None = None
+    service_id: Annotated[str, Field(alias="serviceId")] = ""
+    code: str = ""
     name: common.LocalizedText | None = None
     price: Annotated[Money | None, Field(description="The price of one use for this payer.")] = None
     paid_units: Annotated[
-        int | None,
+        int,
         Field(
             alias="paidUnits",
             description="floor(wallet / price): uses payable with the paid money (0 when the wallet is not positive).",
         ),
-    ] = None
+    ] = 0
     bonus_units: Annotated[
-        int | None,
+        int,
         Field(
             alias="bonusUnits",
             description="floor(bonus / price): uses payable with the live bonus.",
         ),
-    ] = None
+    ] = 0
 
 
 class SetCustomerCreditLimitRequest(BaseModel):
@@ -1494,25 +1482,24 @@ class SubscriptionMonth(BaseModel):
         Money | None, Field(alias="reactivationMrr", description="A former customer paying again.")
     ] = None
     paying_customers: Annotated[
-        int | None, Field(alias="payingCustomers", description="Paying at the end of the month.")
-    ] = None
+        int, Field(alias="payingCustomers", description="Paying at the end of the month.")
+    ] = 0
     active_customers: Annotated[
-        int | None,
+        int,
         Field(
             alias="activeCustomers", description="Paying at the start or at the end of the month."
         ),
-    ] = None
+    ] = 0
     churned_customers: Annotated[
-        int | None,
-        Field(alias="churnedCustomers", description="Paying at the start and not at the end."),
-    ] = None
+        int, Field(alias="churnedCustomers", description="Paying at the start and not at the end.")
+    ] = 0
     churn_bps: Annotated[
-        int | None,
+        int,
         Field(
             alias="churnBps",
             description="Churned customers per paying at the start of the month, in basis points (0 when none paid at the start).",
         ),
-    ] = None
+    ] = 0
     revenue: Annotated[
         Money | None,
         Field(description="The credit of the merchant's REVENUE in the month (as in the summary)."),
@@ -1527,10 +1514,10 @@ class TopUpOffer(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    id: str | None = None
+    id: str = ""
     product: common.Product | None = None
-    code: str | None = None
-    version: int | None = None
+    code: str = ""
+    version: int = 0
     name: common.LocalizedText | None = None
     description: common.LocalizedText | None = None
     price: Annotated[
@@ -1549,10 +1536,8 @@ class TopUpOffer(BaseModel):
             description="The cabinet only: the longest validity of the dated bonus lots from the credit; unset = no expiry.",
         ),
     ] = None
-    public: Annotated[bool | None, Field(description="Listed in the cabinet.")] = None
-    enabled: Annotated[bool | None, Field(description="Open for sale (the current version).")] = (
-        None
-    )
+    public: Annotated[bool, Field(description="Listed in the cabinet.")] = False
+    enabled: Annotated[bool, Field(description="Open for sale (the current version).")] = False
     sort_order: Annotated[int | None, Field(alias="sortOrder")] = None
     created_at: Annotated[
         AwareDatetime | None,
@@ -1569,20 +1554,20 @@ class TopUpOffer(BaseModel):
         ),
     ] = None
     organization_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="organizationId",
             description="The merchant whose catalog the package is in (organization of project BILLING); empty = the project catalog.",
         ),
-    ] = None
+    ] = ""
     paid_units: Annotated[
-        int | None,
+        int,
         Field(
             alias="paidUnits",
             description="The cabinet only, unit mode: the units the package buys and the units of the bonus the rules would give; 0 = none.",
         ),
-    ] = None
-    bonus_units: Annotated[int | None, Field(alias="bonusUnits")] = None
+    ] = 0
+    bonus_units: Annotated[int, Field(alias="bonusUnits")] = 0
 
 
 class TopUpOfferFilter(BaseModel):
@@ -1590,7 +1575,7 @@ class TopUpOfferFilter(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    product_any_of: Annotated[list[common.Product] | None, Field(alias="productAnyOf")] = None
+    product_any_of: Annotated[list[common.Product], Field(alias="productAnyOf")] = []
     code: common.StringFilter | None = None
     enabled: bool | None = None
     id: common.IdFilter | None = None
@@ -1602,12 +1587,12 @@ class TopUpOfferFilter(BaseModel):
         ),
     ] = None
     all_merchants: Annotated[
-        bool | None,
+        bool,
         Field(
             alias="allMerchants",
             description="Staff: the catalogs of all merchants (rows with an organization of project BILLING) instead of the project catalog; organization_id narrows it. A merchant's own call ignores it.",
         ),
-    ] = None
+    ] = False
 
 
 class UnitBalance(BaseModel):
@@ -1615,8 +1600,8 @@ class UnitBalance(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    paid: int | None = None
-    bonus: int | None = None
+    paid: int = 0
+    bonus: int = 0
     price: Annotated[
         Money | None, Field(description="The price of one unit by the price list now.")
     ] = None
@@ -1638,12 +1623,12 @@ class WriteOffCustomerDebtRequest(BaseModel):
     )
     organization_id: Annotated[UUID | None, Field(alias="organizationId")] = None
     customer_id: Annotated[UUID | None, Field(alias="customerId")] = None
-    reason: Annotated[
-        str | None, Field(description="string.no_nul = true\nstring.not_blank = true\n")
-    ] = None
+    reason: Annotated[str, Field(description="string.no_nul = true\nstring.not_blank = true\n")] = (
+        ""
+    )
     idempotency_key: Annotated[
-        str | None, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
-    ] = None
+        str, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
+    ] = ""
     amount: Annotated[
         Money | None,
         Field(
@@ -1651,12 +1636,12 @@ class WriteOffCustomerDebtRequest(BaseModel):
         ),
     ] = None
     invoice_ids: Annotated[
-        list[UUID] | None,
+        list[UUID],
         Field(
             alias="invoiceIds",
             description="Only these invoices; empty = every open invoice of the customer.",
         ),
-    ] = None
+    ] = []
 
 
 class WriteOffCustomerDebtResponse(BaseModel):
@@ -1690,12 +1675,12 @@ class BillingBalance(BaseModel):
     ] = None
     credit_limit: Annotated[Money | None, Field(alias="creditLimit")] = None
     dispute_payment_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="disputePaymentId",
             description="A payment under a card dispute (open, or lost and not released by staff): paying is refused while set.",
         ),
-    ] = None
+    ] = ""
     bonus: Annotated[
         Money | None,
         Field(
@@ -1735,9 +1720,9 @@ class BillingPayment(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    id: str | None = None
+    id: str = ""
     product: common.Product | None = None
-    organization_id: Annotated[str | None, Field(alias="organizationId")] = None
+    organization_id: Annotated[str, Field(alias="organizationId")] = ""
     kind: BillingPaymentKind | None = None
     status: BillingPaymentStatus | None = None
     amount: Annotated[Money | None, Field(description="What reaches (or leaves) the balance.")] = (
@@ -1749,22 +1734,22 @@ class BillingPayment(BaseModel):
         integrations.IntegrationProvider | None, Field(description="UNSPECIFIED = manual (staff).")
     ] = None
     integration_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="integrationId",
             description="The provider account (payment integration of the product) the money went through; empty = manual.",
         ),
-    ] = None
-    external_id: Annotated[str | None, Field(alias="externalId")] = None
+    ] = ""
+    external_id: Annotated[str, Field(alias="externalId")] = ""
     checkout_url: Annotated[
-        str | None,
+        str,
         Field(
             alias="checkoutUrl",
             description="Where the payer finishes the payment (provider checkout).",
         ),
-    ] = None
+    ] = ""
     refunded: Money | None = None
-    note: str | None = None
+    note: str = ""
     created_at: Annotated[
         AwareDatetime | None,
         Field(
@@ -1780,26 +1765,26 @@ class BillingPayment(BaseModel):
         ),
     ] = None
     refund_of: Annotated[
-        str | None,
+        str,
         Field(
             alias="refundOf",
             description="A refund: the top-up it returns money of (empty for a manual refund).",
         ),
-    ] = None
+    ] = ""
     plan_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="planId",
             description="A top-up for a plan: the plan subscribed or changed to once it succeeds.",
         ),
-    ] = None
-    requires_action: Annotated[bool | None, Field(alias="requiresAction")] = None
-    renewal: bool | None = None
-    retry_available: Annotated[bool | None, Field(alias="retryAvailable")] = None
+    ] = ""
+    requires_action: Annotated[bool, Field(alias="requiresAction")] = False
+    renewal: bool = False
+    retry_available: Annotated[bool, Field(alias="retryAvailable")] = False
     dispute_status: Annotated[BillingDisputeStatus | None, Field(alias="disputeStatus")] = None
     dispute_id: Annotated[
-        str | None, Field(alias="disputeId", description="The provider's id of the dispute.")
-    ] = None
+        str, Field(alias="disputeId", description="The provider's id of the dispute.")
+    ] = ""
     dispute_released_at: Annotated[
         AwareDatetime | None,
         Field(
@@ -1807,7 +1792,7 @@ class BillingPayment(BaseModel):
             description="Staff released the block of the dispute (unset = it blocks paying while open or lost).",
         ),
     ] = None
-    dispute_released_by: Annotated[str | None, Field(alias="disputeReleasedBy")] = None
+    dispute_released_by: Annotated[str, Field(alias="disputeReleasedBy")] = ""
     source: Annotated[
         PaymentSource | None,
         Field(
@@ -1822,12 +1807,12 @@ class BillingPayment(BaseModel):
     ] = None
     purpose: BillingPaymentPurpose | None = None
     subscription_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="subscriptionId",
             description="RENEWAL and AUTO_RENEWAL: the subscription and the start of the period the payment pays.",
         ),
-    ] = None
+    ] = ""
     period_start: Annotated[
         AwareDatetime | None,
         Field(
@@ -1836,12 +1821,12 @@ class BillingPayment(BaseModel):
         ),
     ] = None
     topup_offer_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="topupOfferId",
             description="The top-up package paid for (snapshot at creation: amount is its price then) and the bonus and validity it promised;\n unset for a payment without a package. The bonus is granted when the payment succeeds.",
         ),
-    ] = None
+    ] = ""
     bonus: Money | None = None
     bonus_validity: Annotated[
         str | None,
@@ -1851,14 +1836,14 @@ class BillingPayment(BaseModel):
         ),
     ] = None
     customer_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="customerId",
             description="A merchant's customer payment (project BILLING, reported by the merchant): the customer (and its external_id, set in lists), how it was\n paid (the merchant's own label) and when (its clock). Empty for an organization's own payment.",
         ),
-    ] = None
-    customer_external_id: Annotated[str | None, Field(alias="customerExternalId")] = None
-    method: str | None = None
+    ] = ""
+    customer_external_id: Annotated[str, Field(alias="customerExternalId")] = ""
+    method: str = ""
     paid_at: Annotated[
         AwareDatetime | None,
         Field(
@@ -1867,24 +1852,24 @@ class BillingPayment(BaseModel):
         ),
     ] = None
     subscription_applied: Annotated[
-        bool | None,
+        bool,
         Field(
             alias="subscriptionApplied",
             description="A customer payment with purpose PLAN or RENEWAL: whether the subscription step was done; when not, subscription_error is the i18n key of the\n reason and the money stays on the balance. False for any other payment. The payment.recorded webhook carries the same fields.",
         ),
-    ] = None
-    subscription_error: Annotated[str | None, Field(alias="subscriptionError")] = None
+    ] = False
+    subscription_error: Annotated[str, Field(alias="subscriptionError")] = ""
     addon_service_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="addonServiceId",
             description="A top-up that pays for a quota add-on (the service) once it succeeds.",
         ),
-    ] = None
+    ] = ""
     units: Annotated[
-        int | None,
+        int,
         Field(description="Unit mode: the units the payment buys, fixed at creation; 0 = none."),
-    ] = None
+    ] = 0
     refund_denied: Annotated[
         common.LocalizedText | None,
         Field(
@@ -1893,20 +1878,20 @@ class BillingPayment(BaseModel):
         ),
     ] = None
     document_number: Annotated[
-        str | None,
+        str,
         Field(
             alias="documentNumber",
             description="A customer payment: the merchant's own document (invoice or order number) and its lines, as reported with the payment; empty when none.",
         ),
-    ] = None
-    lines: list[DocumentLine] | None = None
+    ] = ""
+    lines: Annotated[list[DocumentLine], Field(validate_default=True)] = []
     original: Annotated[
         Money | None,
         Field(
             description="A customer payment taken in another currency (#778): what the customer paid (amount is that in the merchant currency), the rate it was\n converted by, where the rate came from and the moment it holds for (paid_at). Unset for a payment in the merchant currency. A refund of it given in the original currency carries the refunded original amount and the same rate."
         ),
     ] = None
-    rate: str | None = None
+    rate: str = ""
     rate_source: Annotated[BillingRateSource | None, Field(alias="rateSource")] = None
     rate_at: Annotated[
         AwareDatetime | None,
@@ -1916,12 +1901,12 @@ class BillingPayment(BaseModel):
         ),
     ] = None
     promo_code: Annotated[
-        str | None,
+        str,
         Field(
             alias="promoCode",
             description="Merchant's customer payments: the promo code a rule applied to it (#780); empty when none.",
         ),
-    ] = None
+    ] = ""
     origin: Annotated[
         BillingPaymentOrigin | None,
         Field(description="A customer payment of a merchant: how it was recorded."),
@@ -1939,12 +1924,10 @@ class BillingReceipt(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    id: str | None = None
+    id: str = ""
     product: common.Product | None = None
-    organization_id: Annotated[str | None, Field(alias="organizationId")] = None
-    number: Annotated[int | None, Field(description="Sequential in the product, without gaps.")] = (
-        None
-    )
+    organization_id: Annotated[str, Field(alias="organizationId")] = ""
+    number: Annotated[int, Field(description="Sequential in the product, without gaps.")] = 0
     kind: BillingReceiptKind | None = None
     amount: Money | None = None
     fee: Money | None = None
@@ -1975,7 +1958,7 @@ class BillingReceipt(BaseModel):
             description="A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.",
         ),
     ] = None
-    payment_id: Annotated[str | None, Field(alias="paymentId")] = None
+    payment_id: Annotated[str, Field(alias="paymentId")] = ""
     discount_amount: Annotated[
         Money | None,
         Field(
@@ -2011,35 +1994,35 @@ class BillingReceipt(BaseModel):
         ),
     ] = None
     customer_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="customerId",
             description="A receipt of a merchant's customer: the customer (organization_id is the merchant, numbers run per merchant and mode); unset on ours.",
         ),
-    ] = None
-    is_test: Annotated[bool | None, Field(alias="isTest")] = None
+    ] = ""
+    is_test: Annotated[bool, Field(alias="isTest")] = False
     document_number: Annotated[
-        str | None,
+        str,
         Field(
             alias="documentNumber",
             description="A receipt of a merchant's customer payment: the merchant's document number and lines, a snapshot of the payment's; empty when none.",
         ),
-    ] = None
-    lines: list[DocumentLine] | None = None
+    ] = ""
+    lines: Annotated[list[DocumentLine], Field(validate_default=True)] = []
     original: Annotated[
         Money | None,
         Field(
             description="A receipt of a customer payment taken in another currency (#778): what the customer paid and the rate (amount is in the merchant currency); unset otherwise."
         ),
     ] = None
-    rate: str | None = None
+    rate: str = ""
     invoice_number: Annotated[
-        int | None,
+        int,
         Field(
             alias="invoiceNumber",
             description="The number of the plan invoice the receipt's payment answers (#788); 0 = none.",
         ),
-    ] = None
+    ] = 0
 
 
 class BillingService(BaseModel):
@@ -2047,7 +2030,7 @@ class BillingService(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    id: str | None = None
+    id: str = ""
     product: common.Product | None = None
     kind: Annotated[
         PlanFeatureKind | None,
@@ -2057,7 +2040,7 @@ class BillingService(BaseModel):
     ] = None
     name: common.LocalizedText | None = None
     description: common.LocalizedText | None = None
-    enabled: bool | None = None
+    enabled: bool = False
     sort_order: Annotated[int | None, Field(alias="sortOrder")] = None
     created_at: Annotated[
         AwareDatetime | None,
@@ -2082,9 +2065,8 @@ class BillingService(BaseModel):
     ] = None
     type: BillingServiceType | None = None
     code: Annotated[
-        str | None,
-        Field(description="The machine name (immutable): project code checks a service by it."),
-    ] = None
+        str, Field(description="The machine name (immutable): project code checks a service by it.")
+    ] = ""
     current_price: Annotated[
         ServicePrice | None,
         Field(
@@ -2093,19 +2075,19 @@ class BillingService(BaseModel):
         ),
     ] = None
     organization_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="organizationId",
             description="The merchant whose catalog the service is in (organization of project BILLING); empty = the project catalog.",
         ),
-    ] = None
+    ] = ""
     addon_step: Annotated[
-        int | None,
+        int,
         Field(
             alias="addonStep",
             description="A quota service of the BILLING catalog sold as an add-on (#586): units of the quota one add-on gives; 0 = not sold.",
         ),
-    ] = None
+    ] = 0
     addon_price: Annotated[
         Money | None,
         Field(
@@ -2129,18 +2111,19 @@ class CaptureHoldRequest(BaseModel):
         ),
     ] = None
     document_number: Annotated[
-        str | None,
+        str,
         Field(
             alias="documentNumber",
             description="The merchant's own document (invoice, order number) this belongs to; part of the request, so a repeat of the key with another one is billingIdempotencyConflict.\nstring.no_nul = true\n",
         ),
-    ] = None
+    ] = ""
     lines: Annotated[
-        list[DocumentLine] | None,
+        list[DocumentLine],
         Field(
-            description="The lines of that document, informational: the amount of the operation is computed by us (price, rules, quota), so it is not compared with the lines; only their format and a common currency are checked."
+            description="The lines of that document, informational: the amount of the operation is computed by us (price, rules, quota), so it is not compared with the lines; only their format and a common currency are checked.",
+            validate_default=True,
         ),
-    ] = None
+    ] = []
 
 
 class ChargeUsageItem(BaseModel):
@@ -2151,18 +2134,18 @@ class ChargeUsageItem(BaseModel):
     customer_id: Annotated[UUID | None, Field(alias="customerId")] = None
     cost: UsageCost | None = None
     external_ref: Annotated[
-        str | None, Field(alias="externalRef", description="string.no_nul = true\n")
-    ] = None
+        str, Field(alias="externalRef", description="string.no_nul = true\n")
+    ] = ""
     idempotency_key: Annotated[
-        str | None, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
-    ] = None
+        str, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
+    ] = ""
     document_number: Annotated[
-        str | None,
+        str,
         Field(
             alias="documentNumber", description="As in ChargeUsageRequest.\nstring.no_nul = true\n"
         ),
-    ] = None
-    lines: list[DocumentLine] | None = None
+    ] = ""
+    lines: Annotated[list[DocumentLine], Field(validate_default=True)] = []
 
 
 class ChargeUsageRequest(BaseModel):
@@ -2174,24 +2157,25 @@ class ChargeUsageRequest(BaseModel):
     customer_id: Annotated[UUID | None, Field(alias="customerId")] = None
     cost: UsageCost | None = None
     external_ref: Annotated[
-        str | None, Field(alias="externalRef", description="string.no_nul = true\n")
-    ] = None
+        str, Field(alias="externalRef", description="string.no_nul = true\n")
+    ] = ""
     idempotency_key: Annotated[
-        str | None, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
-    ] = None
+        str, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
+    ] = ""
     document_number: Annotated[
-        str | None,
+        str,
         Field(
             alias="documentNumber",
             description="The merchant's own document (invoice, order number) this belongs to; part of the request, so a repeat of the key with another one is billingIdempotencyConflict.\nstring.no_nul = true\n",
         ),
-    ] = None
+    ] = ""
     lines: Annotated[
-        list[DocumentLine] | None,
+        list[DocumentLine],
         Field(
-            description="The lines of that document, informational: the amount of the operation is computed by us (price, rules, quota), so it is not compared with the lines; only their format and a common currency are checked."
+            description="The lines of that document, informational: the amount of the operation is computed by us (price, rules, quota), so it is not compared with the lines; only their format and a common currency are checked.",
+            validate_default=True,
         ),
-    ] = None
+    ] = []
 
 
 class ChargeUsageResult(BaseModel):
@@ -2216,28 +2200,29 @@ class CreateHoldRequest(BaseModel):
         Field(description="Unset = 30 minutes.\nduration.gte = 60s\nduration.lte = 86400s\n"),
     ] = None
     external_ref: Annotated[
-        str | None,
+        str,
         Field(
             alias="externalRef",
             description="The merchant's id of the operation.\nstring.no_nul = true\n",
         ),
-    ] = None
+    ] = ""
     idempotency_key: Annotated[
-        str | None, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
-    ] = None
+        str, Field(alias="idempotencyKey", description="string.idempotency_key = true\n")
+    ] = ""
     document_number: Annotated[
-        str | None,
+        str,
         Field(
             alias="documentNumber",
             description="The merchant's own document (invoice, order number) this belongs to; part of the request, so a repeat of the key with another one is billingIdempotencyConflict.\nstring.no_nul = true\n",
         ),
-    ] = None
+    ] = ""
     lines: Annotated[
-        list[DocumentLine] | None,
+        list[DocumentLine],
         Field(
-            description="The lines of that document, informational: the amount of the operation is computed by us (price, rules, quota), so it is not compared with the lines; only their format and a common currency are checked."
+            description="The lines of that document, informational: the amount of the operation is computed by us (price, rules, quota), so it is not compared with the lines; only their format and a common currency are checked.",
+            validate_default=True,
         ),
-    ] = None
+    ] = []
 
 
 class Customer(BaseModel):
@@ -2245,25 +2230,25 @@ class Customer(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    id: str | None = None
+    id: str = ""
     external_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="externalId",
             description="The merchant's own id of the customer; unique among the merchant's live customers.\nstring.no_nul = true\n",
         ),
-    ] = None
-    is_test: Annotated[bool | None, Field(alias="isTest")] = None
+    ] = ""
+    is_test: Annotated[bool, Field(alias="isTest")] = False
     email: Annotated[
-        str | None,
+        str,
         Field(
             description="Lowercase on write. Empty = none (also phone, locale, country; telegram_chat_id 0)."
         ),
-    ] = None
-    phone: Annotated[str | None, Field(description="E.164, for example +14155550100.")] = None
-    telegram_chat_id: Annotated[int | None, Field(alias="telegramChatId")] = None
-    locale: Annotated[str | None, Field(description="string.locale = true\n")] = None
-    country: Annotated[str | None, Field(description="ISO 3166-1 alpha-2.")] = None
+    ] = ""
+    phone: Annotated[str, Field(description="E.164, for example +14155550100.")] = ""
+    telegram_chat_id: Annotated[int, Field(alias="telegramChatId")] = 0
+    locale: Annotated[str, Field(description="string.locale = true\n")] = ""
+    country: Annotated[str, Field(description="ISO 3166-1 alpha-2.")] = ""
     metadata: CustomerMetadata | None = None
     created_at: Annotated[
         AwareDatetime | None,
@@ -2287,22 +2272,22 @@ class Customer(BaseModel):
         ),
     ] = None
     organization_id: Annotated[
-        str | None,
-        Field(alias="organizationId", description="The merchant the customer belongs to."),
-    ] = None
+        str, Field(alias="organizationId", description="The merchant the customer belongs to.")
+    ] = ""
     is_postpaid: Annotated[
-        bool | None,
+        bool,
         Field(
             alias="isPostpaid",
             description="Postpaid (#587): the customer's charges for usage do not take its wallet but go on credit, into its RECEIVABLE (capped by the credit limit), and are invoiced.",
         ),
-    ] = None
+    ] = False
     blocks: Annotated[
-        list[CustomerBlock] | None,
+        list[CustomerBlock],
         Field(
-            description="The active blocks (output only): the customer's operations they refuse return billingCustomerBlocked."
+            description="The active blocks (output only): the customer's operations they refuse return billingCustomerBlocked.",
+            validate_default=True,
         ),
-    ] = None
+    ] = []
 
 
 class CustomerBalanceResponse(BaseModel):
@@ -2314,15 +2299,18 @@ class CustomerBalanceResponse(BaseModel):
         BillingBalance | None,
         Field(description="`balance.held` is the money reserved by holds in flight."),
     ] = None
-    bonus_lots: Annotated[list[BillingBonusGrant] | None, Field(alias="bonusLots")] = None
-    units: list[ServiceUnits] | None = None
+    bonus_lots: Annotated[
+        list[BillingBonusGrant], Field(alias="bonusLots", validate_default=True)
+    ] = []
+    units: Annotated[list[ServiceUnits], Field(validate_default=True)] = []
     unit_lots: Annotated[
-        list[BillingUnitLot] | None,
+        list[BillingUnitLot],
         Field(
             alias="unitLots",
             description="Unit mode (merchant settings `units`): the paid lots that still hold units, oldest first (the order they are spent in); `balance.units` is their sum with the bonus units.",
+            validate_default=True,
         ),
-    ] = None
+    ] = []
 
 
 class CustomerReceiptResponse(BaseModel):
@@ -2332,11 +2320,11 @@ class CustomerReceiptResponse(BaseModel):
     )
     receipt: BillingReceipt | None = None
     url: Annotated[
-        str | None,
+        str,
         Field(
             description="The signed link to the public page of the receipt and when it stops working."
         ),
-    ] = None
+    ] = ""
     url_expires_at: Annotated[
         AwareDatetime | None,
         Field(
@@ -2364,17 +2352,19 @@ class GetMerchantSummaryResponse(BaseModel):
         Field(description="Reported payments (TOP_UP): the debit of the merchant's CLEARING."),
     ] = None
     methods: Annotated[
-        list[MerchantMethodLine] | None,
+        list[MerchantMethodLine],
         Field(
-            description="Per method of the payment (empty = none given); sorted by received, the biggest first."
+            description="Per method of the payment (empty = none given); sorted by received, the biggest first.",
+            validate_default=True,
         ),
-    ] = None
+    ] = []
     revenue: Annotated[
-        list[MerchantRevenueLine] | None,
+        list[MerchantRevenueLine],
         Field(
-            description="Credit of the merchant's REVENUE by kind of the posting (a reversal, a refunded subscription or a lost dispute is negative); sorted by kind."
+            description="Credit of the merchant's REVENUE by kind of the posting (a reversal, a refunded subscription or a lost dispute is negative); sorted by kind.",
+            validate_default=True,
         ),
-    ] = None
+    ] = []
     revenue_total: Annotated[Money | None, Field(alias="revenueTotal")] = None
     refunded: Annotated[
         Money | None, Field(description="Returned to customers (REFUND): the credit of CLEARING.")
@@ -2428,7 +2418,7 @@ class GetSubscriptionMetricsResponse(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    months: list[SubscriptionMonth] | None = None
+    months: Annotated[list[SubscriptionMonth], Field(validate_default=True)] = []
 
 
 class GrantBonusResponse(BaseModel):
@@ -2446,12 +2436,12 @@ class ImportCustomerItem(BaseModel):
         populate_by_name=True,
     )
     idempotency_key: Annotated[
-        str | None,
+        str,
         Field(
             alias="idempotencyKey",
             description="The key of the record: unique per merchant and mode; a repeat returns the customer it made.\nstring.idempotency_key = true\n",
         ),
-    ] = None
+    ] = ""
     customer: Annotated[
         Customer | None,
         Field(
@@ -2464,7 +2454,7 @@ class ImportCustomerItem(BaseModel):
             description="The wallet balance to open with, zero or more (a debt is not imported: billingInvalidAmount); none = zero."
         ),
     ] = None
-    bonuses: list[ImportBonus] | None = None
+    bonuses: Annotated[list[ImportBonus], Field(validate_default=True)] = []
     credit_limit: Annotated[
         Money | None,
         Field(
@@ -2492,7 +2482,7 @@ class ImportCustomersRequest(BaseModel):
         populate_by_name=True,
     )
     organization_id: Annotated[UUID | None, Field(alias="organizationId")] = None
-    items: list[ImportCustomerItem] | None = None
+    items: Annotated[list[ImportCustomerItem], Field(validate_default=True)] = []
 
 
 class ImportCustomersResponse(BaseModel):
@@ -2501,9 +2491,9 @@ class ImportCustomersResponse(BaseModel):
         populate_by_name=True,
     )
     results: Annotated[
-        list[ImportCustomerResult] | None,
-        Field(description="One per item of the request, in its order."),
-    ] = None
+        list[ImportCustomerResult],
+        Field(description="One per item of the request, in its order.", validate_default=True),
+    ] = []
 
 
 class Invoice(BaseModel):
@@ -2511,20 +2501,19 @@ class Invoice(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    id: str | None = None
-    organization_id: Annotated[str | None, Field(alias="organizationId")] = None
-    customer_id: Annotated[str | None, Field(alias="customerId")] = None
+    id: str = ""
+    organization_id: Annotated[str, Field(alias="organizationId")] = ""
+    customer_id: Annotated[str, Field(alias="customerId")] = ""
     customer_external_id: Annotated[
-        str | None,
-        Field(alias="customerExternalId", description="The merchant's id of the customer."),
-    ] = None
-    is_test: Annotated[bool | None, Field(alias="isTest")] = None
+        str, Field(alias="customerExternalId", description="The merchant's id of the customer.")
+    ] = ""
+    is_test: Annotated[bool, Field(alias="isTest")] = False
     number: Annotated[
-        int | None,
+        int,
         Field(
             description="Sequential per merchant and mode, without gaps, given at issue; 0 on a draft."
         ),
-    ] = None
+    ] = 0
     status: BillingInvoiceStatus | None = None
     amount: Money | None = None
     paid: Money | None = None
@@ -2576,7 +2565,7 @@ class Invoice(BaseModel):
     ] = None
     seller: ReceiptParty | None = None
     buyer: ReceiptParty | None = None
-    lines: list[InvoiceLine] | None = None
+    lines: Annotated[list[InvoiceLine], Field(validate_default=True)] = []
     written_off: Annotated[
         Money | None,
         Field(
@@ -2614,7 +2603,7 @@ class ListCustomerPaymentsResponse(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    items: list[BillingPayment] | None = None
+    items: Annotated[list[BillingPayment], Field(validate_default=True)] = []
     result: common.ListResult | None = None
 
 
@@ -2669,7 +2658,7 @@ class ListCustomersResponse(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    items: list[Customer] | None = None
+    items: Annotated[list[Customer], Field(validate_default=True)] = []
     result: common.ListResult | None = None
 
 
@@ -2688,7 +2677,7 @@ class ListHoldsResponse(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    items: list[Hold] | None = None
+    items: Annotated[list[Hold], Field(validate_default=True)] = []
     result: common.ListResult | None = None
 
 
@@ -2713,7 +2702,7 @@ class ListInvoicesResponse(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    items: list[Invoice] | None = None
+    items: Annotated[list[Invoice], Field(validate_default=True)] = []
     result: common.ListResult | None = None
 
 
@@ -2731,7 +2720,7 @@ class ListReceiptsResponse(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    items: list[BillingReceipt] | None = None
+    items: Annotated[list[BillingReceipt], Field(validate_default=True)] = []
     result: common.ListResult | None = None
 
 
@@ -2749,7 +2738,7 @@ class ListReceivablesResponse(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    items: list[Receivable] | None = None
+    items: Annotated[list[Receivable], Field(validate_default=True)] = []
     result: common.ListResult | None = None
     totals: Annotated[
         Receivable | None,
@@ -2773,7 +2762,7 @@ class ListServicesResponse(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    items: list[BillingService] | None = None
+    items: Annotated[list[BillingService], Field(validate_default=True)] = []
     result: common.ListResult | None = None
 
 
@@ -2791,7 +2780,7 @@ class ListTopUpOffersResponse(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    items: list[TopUpOffer] | None = None
+    items: Annotated[list[TopUpOffer], Field(validate_default=True)] = []
     result: common.ListResult | None = None
 
 
@@ -2821,13 +2810,16 @@ class RateTerms(BaseModel):
         populate_by_name=True,
     )
     bps: Annotated[
-        int | None, Field(description="Basis points (1 bp = 0.01 %) while no tier applies.")
-    ] = None
+        int, Field(description="Basis points (1 bp = 0.01 %) while no tier applies.")
+    ] = 0
     tiers: Annotated[
-        list[RateTier] | None,
-        Field(description="The volume ladder; from_volume values are unique and above 0."),
-    ] = None
-    exceptions: list[RateException] | None = None
+        list[RateTier],
+        Field(
+            description="The volume ladder; from_volume values are unique and above 0.",
+            validate_default=True,
+        ),
+    ] = []
+    exceptions: Annotated[list[RateException], Field(validate_default=True)] = []
 
 
 class ServiceEntitlement(BaseModel):
@@ -2835,20 +2827,20 @@ class ServiceEntitlement(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    service_id: Annotated[str | None, Field(alias="serviceId")] = None
+    service_id: Annotated[str, Field(alias="serviceId")] = ""
     included: Annotated[
-        bool | None,
+        bool,
         Field(
             description="The service is in force: given by the plan or an override, and enabled in the catalog."
         ),
-    ] = None
+    ] = False
     type: BillingServiceType | None = None
     unlimited: Annotated[
-        bool | None, Field(description="QUOTA: no limit (quota, used and remaining are 0 then).")
-    ] = None
-    quota: int | None = None
-    used: int | None = None
-    remaining: int | None = None
+        bool, Field(description="QUOTA: no limit (quota, used and remaining are 0 then).")
+    ] = False
+    quota: int = 0
+    used: int = 0
+    remaining: int = 0
     reset_period: Annotated[BillingResetPeriod | None, Field(alias="resetPeriod")] = None
     resets_at: Annotated[
         AwareDatetime | None,
@@ -2859,9 +2851,9 @@ class ServiceEntitlement(BaseModel):
     ] = None
     value: Annotated[common.LocalizedText | None, Field(description="VALUE: the text.")] = None
     overridden: Annotated[
-        bool | None,
+        bool,
         Field(description="Given by an individual condition of the organization, not by its plan."),
-    ] = None
+    ] = False
     rate: Annotated[
         RateTerms | None,
         Field(description="RATE: the terms in force, after the organization's discount."),
@@ -2874,12 +2866,12 @@ class ServiceEntitlement(BaseModel):
         ),
     ] = None
     discount_bps: Annotated[
-        int | None,
+        int,
         Field(
             alias="discountBps",
             description="The discount applied to the rate, in basis points (0 = none).",
         ),
-    ] = None
+    ] = 0
 
 
 class SetCreditLimitResponse(BaseModel):
@@ -2921,7 +2913,7 @@ class ChargeUsageBatchRequest(BaseModel):
         populate_by_name=True,
     )
     organization_id: Annotated[UUID | None, Field(alias="organizationId")] = None
-    items: list[ChargeUsageItem] | None = None
+    items: Annotated[list[ChargeUsageItem], Field(validate_default=True)] = []
 
 
 class ChargeUsageBatchResponse(BaseModel):
@@ -2930,9 +2922,9 @@ class ChargeUsageBatchResponse(BaseModel):
         populate_by_name=True,
     )
     results: Annotated[
-        list[ChargeUsageResult] | None,
-        Field(description="One per item of the request, in its order."),
-    ] = None
+        list[ChargeUsageResult],
+        Field(description="One per item of the request, in its order.", validate_default=True),
+    ] = []
 
 
 class CreateCustomerRequest(BaseModel):
@@ -2949,7 +2941,7 @@ class CustomerEntitlement(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    service_code: Annotated[str | None, Field(alias="serviceCode")] = None
+    service_code: Annotated[str, Field(alias="serviceCode")] = ""
     service_name: Annotated[common.LocalizedText | None, Field(alias="serviceName")] = None
     entitlement: ServiceEntitlement | None = None
 
@@ -2961,11 +2953,11 @@ class CustomerInvoiceResponse(BaseModel):
     )
     invoice: Invoice | None = None
     url: Annotated[
-        str | None,
+        str,
         Field(
             description="The signed link to the public page of the invoice and when it stops working; empty on a draft."
         ),
-    ] = None
+    ] = ""
     url_expires_at: Annotated[
         AwareDatetime | None,
         Field(
@@ -2988,33 +2980,31 @@ class PlanService(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    service_id: Annotated[str | None, Field(alias="serviceId")] = None
+    service_id: Annotated[str, Field(alias="serviceId")] = ""
     kind: PlanFeatureKind | None = None
     name: common.LocalizedText | None = None
     description: common.LocalizedText | None = None
     sort_order: Annotated[int | None, Field(alias="sortOrder")] = None
     type: BillingServiceType | None = None
-    code: str | None = None
-    unlimited: Annotated[bool | None, Field(description="QUOTA: no limit (quota is 0 then).")] = (
-        None
-    )
-    quota: int | None = None
+    code: str = ""
+    unlimited: Annotated[bool, Field(description="QUOTA: no limit (quota is 0 then).")] = False
+    quota: int = 0
     reset_period: Annotated[BillingResetPeriod | None, Field(alias="resetPeriod")] = None
     value: Annotated[common.LocalizedText | None, Field(description="VALUE: the text.")] = None
     rate: Annotated[RateTerms | None, Field(description="RATE: the terms.")] = None
     priced: Annotated[
-        bool | None,
+        bool,
         Field(
             description="The service has a catalog price: a use beyond the quota is paid, so the quota is not a hard limit."
         ),
-    ] = None
+    ] = False
     use_discount_bps: Annotated[
-        int | None,
+        int,
         Field(
             alias="useDiscountBps",
             description="The cabinet only (ListMyPlans): the discount in basis points the billing rules give on a use of a priced service under this plan; 0 = none.",
         ),
-    ] = None
+    ] = 0
 
 
 class BillingPlan(BaseModel):
@@ -3022,15 +3012,15 @@ class BillingPlan(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    id: str | None = None
+    id: str = ""
     product: common.Product | None = None
-    code: str | None = None
-    version: int | None = None
+    code: str = ""
+    version: int = 0
     name: common.LocalizedText | None = None
     description: common.LocalizedText | None = None
     price: Money | None = None
     period_unit: Annotated[BillingPeriodUnit | None, Field(alias="periodUnit")] = None
-    period_count: Annotated[int | None, Field(alias="periodCount")] = None
+    period_count: Annotated[int, Field(alias="periodCount")] = 0
     trial: Annotated[
         str | None,
         Field(
@@ -3044,11 +3034,11 @@ class BillingPlan(BaseModel):
         ),
     ] = None
     free: Annotated[
-        bool | None,
+        bool,
         Field(description="The free plan of the product: applies without a subscription (R8)."),
-    ] = None
-    active: bool | None = None
-    public: Annotated[bool | None, Field(description="Listed by BillingPublicService.")] = None
+    ] = False
+    active: bool = False
+    public: Annotated[bool, Field(description="Listed by BillingPublicService.")] = False
     sort_order: Annotated[int | None, Field(alias="sortOrder")] = None
     created_at: Annotated[
         AwareDatetime | None,
@@ -3065,24 +3055,25 @@ class BillingPlan(BaseModel):
         ),
     ] = None
     featured: Annotated[
-        bool | None,
+        bool,
         Field(
             description="Recommended among the plans of its period: a badge on the plans page and the landing."
         ),
-    ] = None
+    ] = False
     services: Annotated[
-        list[PlanService] | None,
+        list[PlanService],
         Field(
-            description="The services of the plan in the order of the catalog; filled for readers (public and cabinet lists, the plan page)."
+            description="The services of the plan in the order of the catalog; filled for readers (public and cabinet lists, the plan page).",
+            validate_default=True,
         ),
-    ] = None
+    ] = []
     organization_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="organizationId",
             description="The merchant whose catalog the plan is in (organization of project BILLING); empty = the project catalog.",
         ),
-    ] = None
+    ] = ""
     deleted_at: Annotated[
         AwareDatetime | None,
         Field(
@@ -3097,9 +3088,9 @@ class BillingSubscription(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    id: str | None = None
+    id: str = ""
     product: common.Product | None = None
-    organization_id: Annotated[str | None, Field(alias="organizationId")] = None
+    organization_id: Annotated[str, Field(alias="organizationId")] = ""
     plan: BillingPlan | None = None
     next_plan: Annotated[
         BillingPlan | None,
@@ -3130,7 +3121,7 @@ class BillingSubscription(BaseModel):
             description="A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.",
         ),
     ] = None
-    cancel_at_period_end: Annotated[bool | None, Field(alias="cancelAtPeriodEnd")] = None
+    cancel_at_period_end: Annotated[bool, Field(alias="cancelAtPeriodEnd")] = False
     grace_until: Annotated[
         AwareDatetime | None,
         Field(
@@ -3153,17 +3144,17 @@ class BillingSubscription(BaseModel):
         ),
     ] = None
     next_plan_change_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="nextPlanChangeId",
             description="Opaque user-change token; empty for mandatory price migrations or legacy schedules of unknown origin.",
         ),
-    ] = None
+    ] = ""
     assigned: Annotated[
-        bool | None,
+        bool,
         Field(description="Assigned by staff (AssignPlan); the note is not shown to the customer."),
-    ] = None
-    complimentary: bool | None = None
+    ] = False
+    complimentary: bool = False
     assigned_until: Annotated[
         AwareDatetime | None,
         Field(
@@ -3171,7 +3162,7 @@ class BillingSubscription(BaseModel):
             description="A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.",
         ),
     ] = None
-    assigned_note: Annotated[str | None, Field(alias="assignedNote")] = None
+    assigned_note: Annotated[str, Field(alias="assignedNote")] = ""
     period_paid: Annotated[
         Money | None,
         Field(
@@ -3194,12 +3185,12 @@ class BillingSubscription(BaseModel):
         ),
     ] = None
     period_payment_ids: Annotated[
-        list[str] | None,
+        list[str],
         Field(
             alias="periodPaymentIds",
             description="Console only: the payments that paid the current period's charges (billing_receipts.payment_id); a refund of the period\n goes back through them. Empty when the period was paid from the balance.",
         ),
-    ] = None
+    ] = []
     period_to_balance: Annotated[
         Money | None,
         Field(
@@ -3208,13 +3199,13 @@ class BillingSubscription(BaseModel):
         ),
     ] = None
     customer_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="customerId",
             description="A merchant's customer subscription (organization_id is the merchant): the customer and its id at the merchant.",
         ),
-    ] = None
-    customer_external_id: Annotated[str | None, Field(alias="customerExternalId")] = None
+    ] = ""
+    customer_external_id: Annotated[str, Field(alias="customerExternalId")] = ""
     period_refunded: Annotated[
         Money | None,
         Field(
@@ -3236,9 +3227,12 @@ class CustomerEntitlementsResponse(BaseModel):
         ),
     ] = None
     items: Annotated[
-        list[CustomerEntitlement] | None,
-        Field(description="Every enabled service of the merchant's catalog, in catalog order."),
-    ] = None
+        list[CustomerEntitlement],
+        Field(
+            description="Every enabled service of the merchant's catalog, in catalog order.",
+            validate_default=True,
+        ),
+    ] = []
 
 
 class ListCustomerSubscriptionsResponse(BaseModel):
@@ -3246,7 +3240,7 @@ class ListCustomerSubscriptionsResponse(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    items: list[BillingSubscription] | None = None
+    items: Annotated[list[BillingSubscription], Field(validate_default=True)] = []
     result: common.ListResult | None = None
 
 
@@ -3255,7 +3249,7 @@ class ListPlansResponse(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    items: list[BillingPlan] | None = None
+    items: Annotated[list[BillingPlan], Field(validate_default=True)] = []
     result: common.ListResult | None = None
 
 

@@ -39,14 +39,15 @@ class Error(BaseModel):
         ),
     ] = None
     message: Annotated[
-        str | None,
+        str,
         Field(
             description="A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the [google.rpc.Status.details][google.rpc.Status.details] field, or localized by the client."
         ),
-    ] = None
+    ] = ""
     details: Annotated[
-        list[error_details.AnyModel] | None,
+        list[error_details.AnyModel],
         Field(
-            description="A list of messages that carry the error details. There is no limit on the number of messages."
+            description="A list of messages that carry the error details. There is no limit on the number of messages.",
+            validate_default=True,
         ),
-    ] = None
+    ] = []

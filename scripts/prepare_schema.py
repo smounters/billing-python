@@ -38,6 +38,26 @@ def relax(node: object, names: bool = False) -> object:
     return node
 
 
+# proto3 JSON omits zero values; defaults restore them, so an empty list reads as [] and not None.
+ZERO = {"array": [], "string": "", "boolean": False, "integer": 0, "number": 0}
+
+
+def zero_defaults(schema: dict[str, object]) -> None:
+    props = schema.get("properties")
+    if not isinstance(props, dict):
+        return
+    for prop in props.values():
+        if not isinstance(prop, dict) or "default" in prop:
+            continue
+        kind = prop.get("type")
+        if kind == "object" and "additionalProperties" in prop:
+            prop["default"] = {}
+        elif kind == "string" and prop.get("format") == "int64":
+            prop["default"] = 0
+        elif isinstance(kind, str) and kind in ZERO and "enum" not in prop and "format" not in prop:
+            prop["default"] = ZERO[kind]
+
+
 def varnames(name: str, values: list[str]) -> list[str] | None:
     prefix = re.sub(r"(?<!^)(?=[A-Z])", "_", name.rsplit(".", 1)[-1]).upper() + "_"
     names = [v.removeprefix(prefix) for v in values]
@@ -59,6 +79,8 @@ def main(src: str, dst: str) -> None:
             if names:
                 schema["x-enum-varnames"] = names
     spec["components"]["schemas"] = {k: relax(v) for k, v in schemas.items()}
+    for schema in spec["components"]["schemas"].values():
+        zero_defaults(schema)
     Path(dst).write_text(json.dumps(spec, indent=1), encoding="utf-8")
 
 

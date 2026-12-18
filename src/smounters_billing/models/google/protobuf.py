@@ -12,12 +12,12 @@ class AnyModel(BaseModel):
         populate_by_name=True,
     )
     field_type: Annotated[
-        str | None,
+        str,
         Field(
             alias="@type",
             description="A URL identifying the type of the embedded message, e.g. `type.googleapis.com/google.rpc.ErrorInfo`.",
         ),
-    ] = None
+    ] = ""
 
 
 class Duration(RootModel[str]):

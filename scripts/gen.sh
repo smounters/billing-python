@@ -15,7 +15,7 @@ uv run datamodel-codegen --input "$tmp/openapi.json" --input-file-type openapi \
   --snake-case-field --allow-population-by-field-name --extra-fields ignore \
   --use-annotated --capitalise-enum-members --collapse-root-models --use-subclass-enum \
   --open-enums all --open-enum-base-class-map '{"Enum":"smounters_billing._open.OpenEnum","StrEnum":"smounters_billing._open.OpenEnum"}' \
-  --type-mappings string+int64=integer --type-overrides '{"Money":"smounters_billing.money.Money"}'
+  --strict-nullable --type-mappings string+int64=integer --type-overrides '{"Money":"smounters_billing.money.Money"}'
 # Non-ASCII text comes from proto comments; escaping keeps the tree ASCII (valid in strings and comments).
 find src/smounters_billing/models -name '*.py' -exec env LC_ALL=C.UTF-8 perl -CSD -pi -e \
   's/([^\x00-\x7F])/ord($1) > 0xFFFF ? sprintf("\\U%08X", ord($1)) : sprintf("\\u%04X", ord($1))/ge' {} +

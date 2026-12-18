@@ -16,8 +16,8 @@ class LedgerEntry(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    id: str | None = None
-    account_id: Annotated[str | None, Field(alias="accountId")] = None
+    id: str = ""
+    account_id: Annotated[str, Field(alias="accountId")] = ""
     amount: Annotated[
         Money | None, Field(description="Signed: debit positive, credit negative.")
     ] = None
@@ -82,7 +82,7 @@ class LedgerUnitTake(BaseModel):
         populate_by_name=True,
     )
     lot_id: Annotated[UUID | None, Field(alias="lotId")] = None
-    units: int | None = None
+    units: int = 0
     amount: Money | None = None
 
 
@@ -92,22 +92,22 @@ class LedgerTransactionDetails(BaseModel):
         populate_by_name=True,
     )
     reason: Annotated[
-        str | None,
+        str,
         Field(description="Why: a manual adjustment or grant, a refund of a period, a dispute."),
-    ] = None
+    ] = ""
     request_key: Annotated[
-        str | None,
+        str,
         Field(
             alias="requestKey",
             description="The idempotency key of the staff request that made a period refund.",
         ),
-    ] = None
+    ] = ""
     what: Annotated[
-        str | None,
+        str,
         Field(
             description='What a subscription posting pays: "start", "renewal" or "upgrade:<plan id>".'
         ),
-    ] = None
+    ] = ""
     list_price: Annotated[
         Money | None,
         Field(
@@ -116,57 +116,57 @@ class LedgerTransactionDetails(BaseModel):
         ),
     ] = None
     tx_hash: Annotated[
-        str | None,
+        str,
         Field(
             alias="txHash",
             description="The on-chain transaction of a deposit, sweep, payout or treasury transfer.",
         ),
-    ] = None
+    ] = ""
     network: common.Network | None = None
     asset: Annotated[
-        str | None, Field(description='The ticker of the coin (the catalog\'s, like "usdttrc20").')
-    ] = None
+        str, Field(description='The ticker of the coin (the catalog\'s, like "usdttrc20").')
+    ] = ""
     dispute_id: Annotated[
-        str | None,
+        str,
         Field(
             alias="disputeId",
             description="The payment provider's dispute a fee or a chargeback belongs to.",
         ),
-    ] = None
-    note: str | None = None
+    ] = ""
+    note: str = ""
     is_failed: Annotated[
-        bool | None,
+        bool,
         Field(alias="isFailed", description="A gas posting of a sweep or a payout that failed."),
-    ] = None
+    ] = False
     is_dust: Annotated[
-        bool | None,
+        bool,
         Field(
             alias="isDust",
             description="Deposits of an address that will never be swept, written off.",
         ),
-    ] = None
+    ] = False
     is_outgoing: Annotated[
-        bool | None,
+        bool,
         Field(
             alias="isOutgoing",
             description="A treasury transfer taken out of the treasury (profit); false when sent in.",
         ),
-    ] = None
+    ] = False
     is_network_fee: Annotated[
-        bool | None,
+        bool,
         Field(
             alias="isNetworkFee",
             description="The network fee of a partner payout the platform paid.",
         ),
-    ] = None
-    address: str | None = None
+    ] = False
+    address: str = ""
     address_role: Annotated[
-        str | None,
+        str,
         Field(
             alias="addressRole",
             description="What the address is for (wire name of cryptogw AddressRole; the ledger package cannot import those packages).",
         ),
-    ] = None
+    ] = ""
     crypto_payment_id: Annotated[
         UUID | None,
         Field(
@@ -174,13 +174,13 @@ class LedgerTransactionDetails(BaseModel):
         ),
     ] = None
     withdrawal_status: Annotated[
-        str | None,
+        str,
         Field(
             alias="withdrawalStatus",
             description="Status a partner withdrawal moved to (wire name of PartnerWithdrawalStatus).",
         ),
-    ] = None
-    article: Annotated[str | None, Field(description="Wire name of billing ExpenseArticle.")] = None
+    ] = ""
+    article: Annotated[str, Field(description="Wire name of billing ExpenseArticle.")] = ""
     source_transaction_id: Annotated[
         UUID | None,
         Field(
@@ -196,42 +196,42 @@ class LedgerTransactionDetails(BaseModel):
         Money | None,
         Field(alias="offsetAmount", description="The part of the share withheld against the CPA."),
     ] = None
-    rate_bps: Annotated[int | None, Field(alias="rateBps")] = None
-    is_cpa: Annotated[bool | None, Field(alias="isCpa")] = None
-    is_staff: Annotated[
-        bool | None, Field(alias="isStaff", description="A reversal made by staff.")
-    ] = None
+    rate_bps: Annotated[int, Field(alias="rateBps")] = 0
+    is_cpa: Annotated[bool, Field(alias="isCpa")] = False
+    is_staff: Annotated[bool, Field(alias="isStaff", description="A reversal made by staff.")] = (
+        False
+    )
     debt_repaid: Annotated[
         Money | None,
         Field(alias="debtRepaid", description="The partner's debt repaid by a release."),
     ] = None
     token_amount: Annotated[
-        str | None,
+        str,
         Field(
             alias="tokenAmount",
             description="Coins of a deposit, as received.\nstring.unsigned_decimal = true\n",
         ),
-    ] = None
+    ] = ""
     usd_per_token: Annotated[
-        str | None,
+        str,
         Field(
             alias="usdPerToken",
             description="USD per coin at the arrival of a deposit.\nstring.decimal = true\n",
         ),
-    ] = None
+    ] = ""
     fx_rate: Annotated[
-        str | None,
+        str,
         Field(
             alias="fxRate",
             description="The conversion applied before posting (#444): target units per source unit, the amount and the currency it was converted from.\nstring.decimal = true\n",
         ),
-    ] = None
+    ] = ""
     source_amount: Annotated[
-        str | None, Field(alias="sourceAmount", description="string.decimal = true\n")
-    ] = None
+        str, Field(alias="sourceAmount", description="string.decimal = true\n")
+    ] = ""
     source_currency: Annotated[
-        str | None, Field(alias="sourceCurrency", description="string.currency_code = true\n")
-    ] = None
+        str, Field(alias="sourceCurrency", description="string.currency_code = true\n")
+    ] = ""
     quote_id: Annotated[
         UUID | None,
         Field(
@@ -239,7 +239,7 @@ class LedgerTransactionDetails(BaseModel):
             description="A usage charge (#482): the confirmed price it charged, the service it was for, and how it was paid (the part from the\n wallet here, the part from bonus lots in `bonus_amount`).",
         ),
     ] = None
-    service_code: Annotated[str | None, Field(alias="serviceCode")] = None
+    service_code: Annotated[str, Field(alias="serviceCode")] = ""
     money_amount: Annotated[Money | None, Field(alias="moneyAmount")] = None
     decision_id: Annotated[
         UUID | None,
@@ -249,20 +249,21 @@ class LedgerTransactionDetails(BaseModel):
         ),
     ] = None
     paid_units: Annotated[
-        int | None,
+        int,
         Field(
             alias="paidUnits",
             description="Unit mode (#697): units bought by a top-up or taken by a charge from paid lots and from bonus lots; a bonus grant and a burn carry their bonus units.",
         ),
-    ] = None
-    bonus_units: Annotated[int | None, Field(alias="bonusUnits")] = None
+    ] = 0
+    bonus_units: Annotated[int, Field(alias="bonusUnits")] = 0
     unit_takes: Annotated[
-        list[LedgerUnitTake] | None,
+        list[LedgerUnitTake],
         Field(
             alias="unitTakes",
             description="A charge: what it took from each paid lot, so that a reversal puts it back.",
+            validate_default=True,
         ),
-    ] = None
+    ] = []
 
 
 class LedgerTransactionFilter(BaseModel):
@@ -270,8 +271,8 @@ class LedgerTransactionFilter(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    product_any_of: Annotated[list[common.Product] | None, Field(alias="productAnyOf")] = None
-    kind_any_of: Annotated[list[LedgerTransactionKind] | None, Field(alias="kindAnyOf")] = None
+    product_any_of: Annotated[list[common.Product], Field(alias="productAnyOf")] = []
+    kind_any_of: Annotated[list[LedgerTransactionKind], Field(alias="kindAnyOf")] = []
     account_id: Annotated[
         common.IdFilter | None,
         Field(alias="accountId", description="Transactions that touch any of these accounts."),
@@ -279,8 +280,8 @@ class LedgerTransactionFilter(BaseModel):
     reference_id: Annotated[common.StringFilter | None, Field(alias="referenceId")] = None
     idempotency_key: Annotated[common.StringFilter | None, Field(alias="idempotencyKey")] = None
     reference_type_any_of: Annotated[
-        list[LedgerReferenceType] | None, Field(alias="referenceTypeAnyOf")
-    ] = None
+        list[LedgerReferenceType], Field(alias="referenceTypeAnyOf")
+    ] = []
     organization_id: Annotated[
         common.IdFilter | None,
         Field(
@@ -297,12 +298,12 @@ class LedgerTransaction(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    id: str | None = None
+    id: str = ""
     product: common.Product | None = None
     kind: LedgerTransactionKind | None = None
-    idempotency_key: Annotated[str | None, Field(alias="idempotencyKey")] = None
+    idempotency_key: Annotated[str, Field(alias="idempotencyKey")] = ""
     reference_type: Annotated[LedgerReferenceType | None, Field(alias="referenceType")] = None
-    reference_id: Annotated[str | None, Field(alias="referenceId")] = None
+    reference_id: Annotated[str, Field(alias="referenceId")] = ""
     metadata: Annotated[
         dict[str, protobuf.Value | None] | None,
         Field(
@@ -317,8 +318,9 @@ class LedgerTransaction(BaseModel):
         ),
     ] = None
     entries: Annotated[
-        list[LedgerEntry] | None, Field(description="Filled by the lists that ask for entries.")
-    ] = None
+        list[LedgerEntry],
+        Field(description="Filled by the lists that ask for entries.", validate_default=True),
+    ] = []
     wallet_delta: Annotated[
         Money | None,
         Field(
@@ -342,5 +344,5 @@ class ListLedgerTransactionsResponse(BaseModel):
         extra="ignore",
         populate_by_name=True,
     )
-    items: list[LedgerTransaction] | None = None
+    items: Annotated[list[LedgerTransaction], Field(validate_default=True)] = []
     result: common.ListResult | None = None

@@ -78,7 +78,8 @@ class _Base:
             model = request
         else:
             model = request_type.model_validate(request)
-        data = model.model_dump(mode="json", by_alias=True, exclude_none=True)
+        # Only what the caller set: zero defaults of unset fields would collide in oneofs.
+        data = model.model_dump(mode="json", by_alias=True, exclude_none=True, exclude_unset=True)
         # The key makes a repeated call safe: set once, before the first attempt, reused by retries.
         if "idempotency_key" in request_type.model_fields and not data.get("idempotencyKey"):
             data["idempotencyKey"] = uuidv7()

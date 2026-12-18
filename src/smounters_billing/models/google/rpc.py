@@ -19,14 +19,15 @@ class Status(BaseModel):
         ),
     ] = None
     message: Annotated[
-        str | None,
+        str,
         Field(
             description="A developer-facing error message, which should be in English. Any\n user-facing error message should be localized and sent in the\n [google.rpc.Status.details][google.rpc.Status.details] field, or localized\n by the client."
         ),
-    ] = None
+    ] = ""
     details: Annotated[
-        list[protobuf.AnyModel] | None,
+        list[protobuf.AnyModel],
         Field(
-            description="A list of messages that carry the error details.  There is a common set of\n message types for APIs to use."
+            description="A list of messages that carry the error details.  There is a common set of\n message types for APIs to use.",
+            validate_default=True,
         ),
-    ] = None
+    ] = []

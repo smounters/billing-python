@@ -333,3 +333,11 @@ async def test_paginate_async_keyset() -> None:
 def test_catalog_has_three_reads() -> None:
     names = {n for n in dir(BillingClient(KEY, SECRET).catalog) if not n.startswith("_")}
     assert names == {"list_plans", "list_services", "list_top_up_offers"}
+
+
+def test_omitted_zero_values_read_as_defaults_and_are_not_sent() -> None:
+    from smounters_billing.models.rpc.v1.billing import GetCustomerRequest, ListPlansResponse
+
+    assert ListPlansResponse.model_validate({}).items == []
+    req = GetCustomerRequest.model_validate({"id": "0190f2a4-5c1e-7000-8000-000000000001"})
+    assert req.model_dump(by_alias=True, exclude_none=True, exclude_unset=True) == {"id": req.id}

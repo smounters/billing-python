@@ -12,11 +12,11 @@ class AnyModel(BaseModel):
         populate_by_name=True,
     )
     type: Annotated[
-        str | None,
+        str,
         Field(
             description="A URL that acts as a globally unique identifier for the type of the serialized message. For example: `type.googleapis.com/google.rpc.ErrorInfo`."
         ),
-    ] = None
+    ] = ""
     value: Annotated[
         Base64Str | None,
         Field(
@@ -24,8 +24,8 @@ class AnyModel(BaseModel):
         ),
     ] = None
     debug: Annotated[
-        dict[str, Any] | None,
+        dict[str, Any],
         Field(
             description="Deserialized error detail payload. The 'type' field indicates the schema. This field is for easier debugging and should not be relied upon for application logic."
         ),
-    ] = None
+    ] = {}
