@@ -3,12 +3,43 @@ name: release
 on:
   push:
     tags: ["v*"]
+  pull_request:
+    types: [closed]
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
+  # A merged regeneration PR (smounters-apps sdk.yml) is released here: a tag pushed with GITHUB_TOKEN starts no workflow.
+  tag:
+    if: github.event_name == 'pull_request' && github.event.pull_request.merged && startsWith(github.head_ref, 'sdk-regen/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          fetch-depth: 0
+          fetch-tags: true
+      - id: tag
+        run: |
+          set -euo pipefail
+          v="v$(sed -n 's/^## \([0-9][^ ]*\)$/\1/p' CHANGELOG.md | head -1)"
+          if git rev-parse -q --verify "refs/tags/$v" >/dev/null; then
+            echo "$v already tagged"
+            exit 0
+          fi
+          git tag "$v"
+          git push origin "$v"
+          echo "tag=$v" >> "$GITHUB_OUTPUT"
+
   publish:
+    needs: tag
+    if: always() && (github.event_name == 'push' || needs.tag.outputs.tag != '')
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
@@ -16,9 +47,13 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.tag.outputs.tag || github.ref }}
       - uses: astral-sh/setup-uv@v10.4.2
       - name: tag matches pyproject
-        run: test "$GITHUB_REF_NAME" = "v$(uv version --short)"
+        env:
+          TAG: ${{ needs.tag.outputs.tag || github.ref_name }}
+        run: test "$TAG" = "v$(uv version --short)"
       - run: uv sync --locked
       - run: uv run ruff check
       - run: uv run ruff format --check
