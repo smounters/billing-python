@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "description": "Reference vectors for the SMounters Billing SDKs (#769). Fake keys and secrets only. request_signing and webhook_signing were produced by the server functions (identity.APIMessage, core.HMACHex, webhooks sign) and checked against the dev API; each SDK must reproduce them offline. errors are real Connect error bodies from dev-api.smounters.com.",
+  "request_signing": [
+    {
+      "key_id": "smk_test_vectorkey01",
+      "secret": "test_secret_vector_0001",
+      "timestamp": "1800000000",
+      "nonce": "nonce-0001-abcdef",
+      "procedure": "rpc.v1.billing.CustomerService/ListCustomers",
+      "body": "{}",
+      "body_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "string_to_sign": "1800000000\nnonce-0001-abcdef\nrpc.v1.billing.CustomerService/ListCustomers\n44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "signature": "12c6963bb6eb32e80ccb54da8b63a61bac54da2b1e721020a4c4cf55d7092f85",
+      "headers": {
+        "sm-api-key": "smk_test_vectorkey01",
+        "sm-timestamp": "1800000000",
+        "sm-nonce": "nonce-0001-abcdef",
+        "sm-signature": "12c6963bb6eb32e80ccb54da8b63a61bac54da2b1e721020a4c4cf55d7092f85"
+      }
+    },
+    {
+      "key_id": "smk_test_vectorkey01",
+      "secret": "test_secret_vector_0001",
+      "timestamp": "1800000060",
+      "nonce": "nonce-0002-unicode",
+      "procedure": "rpc.v1.billing.CustomerService/ListCustomers",
+      "body": "{\"query\":{\"search\":\"\u041f\u0440\u0438\u0432\u0435\u0442 \u2014 \u0442\u0435\u0441\u0442\"}}",
+      "body_sha256": "dd45d48a15c57e9ee7dec42030f4c574183ad3b5112a12e34bfab4f6d61dc298",
+      "string_to_sign": "1800000060\nnonce-0002-unicode\nrpc.v1.billing.CustomerService/ListCustomers\ndd45d48a15c57e9ee7dec42030f4c574183ad3b5112a12e34bfab4f6d61dc298",
+      "signature": "da9d3cde282139762854e84ca85e6e7d660d77f663a61e76b9d09272749883e3",
+      "headers": {
+        "sm-api-key": "smk_test_vectorkey01",
+        "sm-timestamp": "1800000060",
+        "sm-nonce": "nonce-0002-unicode",
+        "sm-signature": "da9d3cde282139762854e84ca85e6e7d660d77f663a61e76b9d09272749883e3"
+      }
+    },
+    {
+      "key_id": "smk_test_vectorkey01",
+      "secret": "test_secret_vector_0001",
+      "timestamp": "1800000120",
+      "nonce": "nonce-0003-other",
+      "procedure": "rpc.v1.billing.CustomerService/GetCustomer",
+      "body": "{\"id\":\"0190f3a2-7b1c-7d2e-8f3a-000000000001\"}",
+      "body_sha256": "577390f254767a87d1f9a0fc9a9e7c637490ef99638bc438f6cdd7724ba49645",
+      "string_to_sign": "1800000120\nnonce-0003-other\nrpc.v1.billing.CustomerService/GetCustomer\n577390f254767a87d1f9a0fc9a9e7c637490ef99638bc438f6cdd7724ba49645",
+      "signature": "3a94a045a9aa3b9ef35f623d3a49047c4487c50545e1406fd5e0c633e40a3fec",
+      "headers": {
+        "sm-api-key": "smk_test_vectorkey01",
+        "sm-timestamp": "1800000120",
+        "sm-nonce": "nonce-0003-other",
+        "sm-signature": "3a94a045a9aa3b9ef35f623d3a49047c4487c50545e1406fd5e0c633e40a3fec"
+      }
+    },
+    {
+      "key_id": "smk_test_vectorkey02",
+      "secret": "test_secret_vector_0002",
+      "timestamp": "1800000180",
+      "nonce": "nonce-0004-empty",
+      "procedure": "rpc.v1.billing.BillingAdminService/ListPlans",
+      "body": "",
+      "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "string_to_sign": "1800000180\nnonce-0004-empty\nrpc.v1.billing.BillingAdminService/ListPlans\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "signature": "d587a9707f4f7a7a7a1793f923710edd6c7116e11c5bc00e1c1759ea8bb6776c",
+      "headers": {
+        "sm-api-key": "smk_test_vectorkey02",
+        "sm-timestamp": "1800000180",
+        "sm-nonce": "nonce-0004-empty",
+        "sm-signature": "d587a9707f4f7a7a7a1793f923710edd6c7116e11c5bc00e1c1759ea8bb6776c"
+      }
+    }
+  ],
+  "webhook_signing": {
+    "tolerance_seconds": 300,
+    "tolerance_source": "The server sends no tolerance (docs/billing.md and apps/docs-billing webhooks page document only the HMAC). 300 s is the SDK default, the same as the API timestamp skew (identity_security api_timestamp_skew).",
+    "header_format": "sm-webhook-signature is exactly 'v1=' + 64 lowercase hex chars. The server sends one signature per request; any other form (another prefix, several values, uppercase hex) is invalid.",
+    "cases": [
+      {
+        "name": "valid",
+        "secret": "test_secret_hook_0001",
+        "id": "0190f3a2-7b1c-7d2e-8f3a-000000000001",
+        "timestamp": 1800000000,
+        "body": "{\"id\":\"0190f3a2-7b1c-7d2e-8f3a-000000000001\",\"type\":\"payment.recorded\",\"created_at\":\"2027-01-15T08:00:00.000Z\",\"data\":{\"amount\":\"10.50\",\"currency\":\"USD\",\"note\":\"\u041f\u0440\u0438\u0432\u0435\u0442\"}}",
+        "header": "v1=64a16b034cb8d7ba56caf5975485dbb5076ac143850683065ee016546b82ab1b",
+        "now": 1800000010,
+        "expected": "valid"
+      },
+      {
+        "name": "expired",
+        "secret": "test_secret_hook_0001",
+        "id": "0190f3a2-7b1c-7d2e-8f3a-000000000001",
+        "timestamp": 1800000000,
+        "body": "{\"id\":\"0190f3a2-7b1c-7d2e-8f3a-000000000001\",\"type\":\"payment.recorded\",\"created_at\":\"2027-01-15T08:00:00.000Z\",\"data\":{\"amount\":\"10.50\",\"currency\":\"USD\",\"note\":\"\u041f\u0440\u0438\u0432\u0435\u0442\"}}",
+        "header": "v1=64a16b034cb8d7ba56caf5975485dbb5076ac143850683065ee016546b82ab1b",
+        "now": 1800001000,
+        "expected": "expired"
+      },
+      {
+        "name": "tampered_body",
+        "secret": "test_secret_hook_0001",
+        "id": "0190f3a2-7b1c-7d2e-8f3a-000000000001",
+        "timestamp": 1800000000,
+        "body": "{\"id\":\"0190f3a2-7b1c-7d2e-8f3a-000000000001\",\"type\":\"payment.recorded\",\"created_at\":\"2027-01-15T08:00:00.000Z\",\"data\":{\"amount\":\"10.51\",\"currency\":\"USD\",\"note\":\"\u041f\u0440\u0438\u0432\u0435\u0442\"}}",
+        "header": "v1=64a16b034cb8d7ba56caf5975485dbb5076ac143850683065ee016546b82ab1b",
+        "now": 1800000010,
+        "expected": "invalid"
+      },
+      {
+        "name": "wrong_secret",
+        "secret": "test_secret_hook_0002",
+        "id": "0190f3a2-7b1c-7d2e-8f3a-000000000001",
+        "timestamp": 1800000000,
+        "body": "{\"id\":\"0190f3a2-7b1c-7d2e-8f3a-000000000001\",\"type\":\"payment.recorded\",\"created_at\":\"2027-01-15T08:00:00.000Z\",\"data\":{\"amount\":\"10.50\",\"currency\":\"USD\",\"note\":\"\u041f\u0440\u0438\u0432\u0435\u0442\"}}",
+        "header": "v1=64a16b034cb8d7ba56caf5975485dbb5076ac143850683065ee016546b82ab1b",
+        "now": 1800000010,
+        "expected": "invalid"
+      },
+      {
+        "name": "wrong_prefix",
+        "secret": "test_secret_hook_0001",
+        "id": "0190f3a2-7b1c-7d2e-8f3a-000000000001",
+        "timestamp": 1800000000,
+        "body": "{\"id\":\"0190f3a2-7b1c-7d2e-8f3a-000000000001\",\"type\":\"payment.recorded\",\"created_at\":\"2027-01-15T08:00:00.000Z\",\"data\":{\"amount\":\"10.50\",\"currency\":\"USD\",\"note\":\"\u041f\u0440\u0438\u0432\u0435\u0442\"}}",
+        "header": "sha256=64a16b034cb8d7ba56caf5975485dbb5076ac143850683065ee016546b82ab1b",
+        "now": 1800000010,
+        "expected": "invalid"
+      }
+    ]
+  },
+  "errors": [
+    {
+      "name": "unauthenticated_bad_signature",
+      "http_status": 401,
+      "content_type": "application/json",
+      "body": "{\"code\":\"unauthenticated\",\"message\":\"apiKeyInvalid\",\"details\":[{\"type\":\"google.rpc.ErrorInfo\",\"value\":\"Cg1hcGlLZXlJbnZhbGlkEglzbW91bnRlcnM\",\"debug\":{\"reason\":\"apiKeyInvalid\",\"domain\":\"smounters\"}}]}",
+      "expected": {
+        "code": "unauthenticated",
+        "reason": "apiKeyInvalid",
+        "message": "apiKeyInvalid",
+        "violations": []
+      }
+    },
+    {
+      "name": "invalid_argument_field",
+      "http_status": 400,
+      "content_type": "application/json",
+      "body": "{\"code\":\"invalid_argument\",\"message\":\"validation error: filter.organization_id: must be a valid UUID\",\"details\":[{\"type\":\"buf.validate.Violations\",\"value\":\"CmYSC3N0cmluZy51dWlkGhRtdXN0IGJlIGEgdmFsaWQgVVVJRColCgwIAhIGZmlsdGVyGAsKFQgCEg9vcmdhbml6YXRpb25faWQYCTIaCgwIDhIGc3RyaW5nGAsKCggWEgR1dWlkGAg\",\"debug\":{\"violations\":[{\"field\":{\"elements\":[{\"fieldNumber\":2,\"fieldName\":\"filter\",\"fieldType\":\"TYPE_MESSAGE\"},{\"fieldNumber\":2,\"fieldName\":\"organization_id\",\"fieldType\":\"TYPE_STRING\"}]},\"rule\":{\"elements\":[{\"fieldNumber\":14,\"fieldName\":\"string\",\"fieldType\":\"TYPE_MESSAGE\"},{\"fieldNumber\":22,\"fieldName\":\"uuid\",\"fieldType\":\"TYPE_BOOL\"}]},\"ruleId\":\"string.uuid\",\"message\":\"must be a valid UUID\"}]}}]}",
+      "expected": {
+        "code": "invalid_argument",
+        "reason": null,
+        "message": "validation error: filter.organization_id: must be a valid UUID",
+        "violations": [
+          {
+            "field": "filter.organization_id",
+            "rule": "string.uuid",
+            "message": "must be a valid UUID"
+          }
+        ]
+      }
+    }
+  ]
+}

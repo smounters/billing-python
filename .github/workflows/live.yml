@@ -1,0 +1,30 @@
+name: live
+
+# Runs the scenario against the dev server; the matrix is serial because the test merchant is shared.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        python: ["3.11", "3.15"]
+    env:
+      BILLING_API_KEY: ${{ secrets.BILLING_API_KEY }}
+      BILLING_API_SECRET: ${{ secrets.BILLING_API_SECRET }}
+      BILLING_BASE_URL: ${{ secrets.BILLING_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked
+      - run: uv run pytest -m live -q

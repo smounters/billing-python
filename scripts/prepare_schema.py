@@ -1,0 +1,65 @@
+"""Relaxes openapi.json for response parsing: the server validates, the SDK only reads what it gets."""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+DROP = {
+    "required",
+    "not",
+    "title",
+    "examples",
+    "example",
+    "maxLength",
+    "minLength",
+    "pattern",
+    "minimum",
+    "maximum",
+    "maxItems",
+    "minItems",
+    "exclusiveMinimum",
+    "exclusiveMaximum",
+}
+
+
+def relax(node: object, names: bool = False) -> object:
+    if isinstance(node, dict):
+        out = {
+            k: relax(v, k == "properties" and not names)
+            for k, v in node.items()
+            if names or k not in DROP
+        }
+        if not names and out.get("format") == "email":
+            del out["format"]
+        return out
+    if isinstance(node, list):
+        return [relax(v) for v in node]
+    return node
+
+
+def varnames(name: str, values: list[str]) -> list[str] | None:
+    prefix = re.sub(r"(?<!^)(?=[A-Z])", "_", name.rsplit(".", 1)[-1]).upper() + "_"
+    names = [v.removeprefix(prefix) for v in values]
+    if (
+        all(v.startswith(prefix) for v in values)
+        and len(set(names)) == len(names)
+        and all(n.isidentifier() for n in names)
+    ):
+        return names
+    return None
+
+
+def main(src: str, dst: str) -> None:
+    spec = json.loads(Path(src).read_text(encoding="utf-8"))
+    schemas = spec["components"]["schemas"]
+    for name, schema in schemas.items():
+        if schema.get("type") == "string" and "enum" in schema:
+            names = varnames(name, schema["enum"])
+            if names:
+                schema["x-enum-varnames"] = names
+    spec["components"]["schemas"] = {k: relax(v) for k, v in schemas.items()}
+    Path(dst).write_text(json.dumps(spec, indent=1), encoding="utf-8")
+
+
+main(sys.argv[1], sys.argv[2])
