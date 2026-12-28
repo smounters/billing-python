@@ -16,7 +16,7 @@ pytestmark = [
 
 API_KEY = os.environ.get("BILLING_API_KEY", "")
 SECRET = os.environ.get("BILLING_API_SECRET", "")
-BASE_URL = os.environ.get("BILLING_BASE_URL") or "https://api.smounters.com"
+BASE_URL = os.environ.get("BILLING_BASE_URL") or "https://api.saldanta.com"
 
 
 def payment_request(customer_id: str, suffix: str) -> billing.RecordCustomerPaymentRequest:

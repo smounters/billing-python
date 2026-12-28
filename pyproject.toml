@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "smounters-billing"
 version = "0.1.0"
-description = "Official SMounters Billing SDK for Python"
+description = "Official Saldanta SDK for Python"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -26,7 +26,7 @@ classifiers = [
 ]
 
 [project.urls]
-Documentation = "https://docs.smounters.com"
+Documentation = "https://docs.saldanta.com"
 Repository = "https://github.com/smounters/billing-python"
 
 [dependency-groups]
