@@ -1,7 +1,7 @@
 # smounters-billing
 
-Official SMounters Billing SDK for Python 3.11+ (sync and async, typed with pydantic v2).
-Documentation: <https://docs.smounters.com>.
+Official Saldanta SDK for Python 3.11+ (sync and async, typed with pydantic v2).
+Documentation: <https://docs.saldanta.com>.
 
 > **Server only.** The API secret signs every request. Never put it in a browser, a mobile app or a log.
 
@@ -101,7 +101,7 @@ Unknown fields and unknown enum values in a response are kept, not errors.
 ### Keys, URLs and test mode
 
 - `api_key` is `smk_...`; a key with the `smk_test_` prefix works in test mode (test customers, test limits).
-- `base_url` defaults to `https://api.smounters.com`. Use `https://dev-api.smounters.com` for the dev stand.
+- `base_url` defaults to `https://api.saldanta.com`. Use `https://dev-api.saldanta.com` for the dev stand.
 - `timeout` (default 30 s) covers a call with its retries. `max_retries` (default 3) applies to safe retries only.
 - `http_client` takes your own `httpx.Client` / `httpx.AsyncClient` (proxies, mTLS, a mock transport in tests);
   the SDK does not close a client it did not create.
@@ -200,7 +200,7 @@ The live scenario (`tests/test_live.py`, marker `live`) runs against the dev ser
 Locally:
 
 ```sh
-BILLING_API_KEY=... BILLING_API_SECRET=... BILLING_BASE_URL=https://dev-api.smounters.com uv run pytest -m live
+BILLING_API_KEY=... BILLING_API_SECRET=... BILLING_BASE_URL=https://dev-api.saldanta.com uv run pytest -m live
 ```
 
 ## Development

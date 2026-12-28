@@ -17,7 +17,7 @@ from .sign import sign_request
 Req = TypeVar("Req", bound=BaseModel)
 Res = TypeVar("Res", bound=BaseModel)
 
-DEFAULT_BASE_URL = "https://api.smounters.com"
+DEFAULT_BASE_URL = "https://api.saldanta.com"
 RETRY_STATUS = {429, 502, 503, 504}
 USER_AGENT = f"smounters-billing-python/{version('smounters-billing')}"
 

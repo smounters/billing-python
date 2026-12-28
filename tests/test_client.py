@@ -88,7 +88,7 @@ def test_request_shape_and_signature() -> None:
     req = stub.requests[0]
     assert req.method == "POST"
     assert (
-        str(req.url) == "https://api.smounters.com/rpc/rpc.v1.billing.CustomerService/ListCustomers"
+        str(req.url) == "https://api.saldanta.com/rpc/rpc.v1.billing.CustomerService/ListCustomers"
     )
     assert req.content == b"{}"
     assert req.headers["sm-api-key"] == KEY
